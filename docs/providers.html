@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Providers and keys · nool docs</title>
+<meta name="description" content="nool documentation: providers and keys">
+<meta name="theme-color" content="#0b0d10">
+<meta property="og:title" content="Providers and keys · nool docs">
+<meta property="og:description" content="nool documentation: providers and keys">
+<meta property="og:type" content="website">
+<link rel="icon" href="../favicon.svg">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="a11y.skip">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="../index.html" aria-label="nool home">
+      <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><rect x="1.4" y="1.4" width="29.2" height="29.2" rx="8" stroke="currentColor" stroke-width="1.5" fill="none" opacity=".4"/><path d="M10 11l5 4.6-5 4.6" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 20.4h5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <span>nool</span><span class="ver">0.1</span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="../index.html#features">Features</a>
+      <a href="../index.html#install">Install</a>
+      <a href="../docs/index.html" class="is-on">Docs</a>
+      <a href="../index.html#personas">Personas</a>
+      <a href="../index.html#providers">Providers</a>
+    </nav>
+    <div class="head-actions">
+      
+      <a class="btn btn-sm" href="../index.html#install">Get nool</a>
+      <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="wrap docs-layout"><aside class="docs-side">
+  <button class="side-toggle" type="button" aria-expanded="false">Docs menu</button>
+  <nav class="docs-menu"><a href="index.html">Getting started</a><a href="install.html">Install</a><a href="providers.html" class="is-on">Providers and keys</a><a href="personas.html">Personas</a><a href="tools.html">Tools</a><a href="sessions.html">Sessions</a><a href="commands.html">Commands</a><a href="config.html">Config files</a><a href="reference.html">Reference</a><a href="troubleshooting.html">Troubleshooting</a><a href="faq.html">FAQ</a></nav>
+</aside>
+<article class="prose">
+<p class="crumb"><a href="../index.html">Home</a> / <a href="index.html">Docs</a> / Providers and keys</p>
+<h1>Providers and keys</h1>
+<p>A provider is one endpoint plus a key plus a model list. nool ships with the 5 you already use, 54 models in total, and you can add more without touching the code.</p>
+
+<h2>The two wire formats</h2>
+<p>Every provider entry carries a <code>protocol</code>, and nool switches the request and the streaming parser to match it:</p>
+<div class="table-wrap"><table>
+<thead><tr><th><code>protocol</code></th><th>Endpoint</th><th>Used by</th></tr></thead>
+<tbody>
+<tr><td><code>openai</code></td><td><code>&lt;base_url&gt;/chat/completions</code></td><td>CoArena, NVIDIA NIM, مجانا, and most OpenAI-compatible services</td></tr>
+<tr><td><code>openai-responses</code></td><td><code>&lt;base_url&gt;/responses</code></td><td>Jarvis (jarvisai.to), XingChi</td></tr>
+</tbody></table></div>
+<p>Jarvis and XingChi speak only the Responses API. A client that only knows Chat Completions fails against both, which is exactly why this is a field in the data rather than a guess.</p>
+
+<h2>Keys are per provider id, never per URL</h2>
+<p>CoArena and مجانا are the same base URL with different keys. nool stores keys by provider id in <code>~/.nool/keys.json</code>:</p>
+<pre><code>{
+ "prv_29909e6f42ef4862": { "key": "coa_...", "added": 1798812882 },
+ "prv_0983dc3853074e41": { "key": "coa_...", "added": 1798812884 }
+}</code></pre>
+<p>Nothing is keyed by base URL, so the two accounts stay separate and you can switch between them with <code>/provider</code>.</p>
+
+<h2>Add a key</h2>
+<pre><code>nool key set CoArena          # by name
+nool key set prv_164416a02f9d47cc   # or by id
+nool key list                 # status of every provider</code></pre>
+<p>Inside a session, <code>/key &lt;provider&gt;</code> does the same thing. The input is hidden on a terminal and read from stdin when piped, so <code>printf '%s' "$KEY" | nool key set CoArena</code> also works.</p>
+<p>Keys can also come from the environment, which is handy for CI: <code>NOOL_API_KEY</code> is used when a provider has no stored key, and <code>NOOL_KEY_&lt;PROVIDER_ID&gt;</code> (upper-cased, non-alphanumerics become <code>_</code>) targets one provider.</p>
+
+<h2>Switch provider and model</h2>
+<pre><code>/provider            list them with protocol, model count and key status
+/provider 2          pick by number
+/provider Jarvis     pick by name
+/model               list this provider's models
+/model gpt-6-1-sol   set one by id</code></pre>
+<p>From the command line: <code>nool --provider CoArena --model gpt-6-2-sol</code>. Switching mid-session keeps the conversation; the next request simply goes to the new endpoint, converted to that protocol.</p>
+
+<h2>Add a provider</h2>
+<p>Create <code>~/.nool/providers.json</code> with the same shape as the shipped file. Entries are merged in by id, so you never edit <code>data/providers.json</code>:</p>
+<pre><code>[
+  {
+    "id": "my-endpoint",
+    "name": "My endpoint",
+    "protocol": "openai",
+    "base_url": "https://api.example.com/v1",
+    "default_model": "some-model",
+    "models": [
+      { "model_id": "some-model", "display_name": "Some model",
+        "context_window": 128000, "max_output_tokens": 8192 }
+    ]
+  }
+]</code></pre>
+<p>If the endpoint is not <code>&lt;base_url&gt;/chat/completions</code> or <code>&lt;base_url&gt;/responses</code>, give the exact URL as an extra field:</p>
+<pre><code>{ "id": "odd", "name": "Odd", "protocol": "openai",
+  "base_url": "https://example.com", "endpoint": "https://example.com/openai",
+  "default_model": "m", "models": [{"model_id": "m"}] }</code></pre>
+
+<h2>Check it before you blame the agent</h2>
+<pre><code>nool doctor --ping CoArena</code></pre>
+<p>This calls <code>&lt;base_url&gt;/models</code> with your key and prints the HTTP status, the model count and how long it took. If that fails, the problem is the key or the URL, not the agent.</p>
+
+<h2>What errors look like</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Message</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>HTTP 401: ...</code></td><td>Key missing, wrong, or for another account. Run <code>nool key set &lt;provider&gt;</code>.</td></tr>
+<tr><td><code>HTTP 404: ...</code></td><td>Base URL or model id is wrong. Check <code>base_url</code> and <code>/model</code>.</td></tr>
+<tr><td><code>HTTP 429: ...</code></td><td>Rate limited. nool retries twice with backoff, then reports it. <code>NOOL_REQUEST_DELAY=8</code> spaces requests out.</td></tr>
+<tr><td><code>HTTP 400 ... temperature ...</code></td><td>The model refuses <code>temperature</code>. nool drops it and retries automatically; <code>/temp auto</code> makes that permanent.</td></tr>
+</tbody></table></div>
+<p>Full list: <a href="troubleshooting.html">Troubleshooting</a>.</p>
+
+<nav class="pager"><a class="pg-prev" href="install.html"><span>Previous</span><b>Install</b></a><a class="pg-next" href="personas.html"><span>Next</span><b>Personas</b></a></nav>
+</article>
+</div></main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <div class="foot-brand">
+      <svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><rect x="1.4" y="1.4" width="29.2" height="29.2" rx="8" stroke="currentColor" stroke-width="1.5" fill="none" opacity=".4"/><path d="M10 11l5 4.6-5 4.6" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 20.4h5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <span>nool <span class="ver">0.1.0</span></span>
+    </div>
+    <p data-i18n="foot.note">One file, your providers, your personas. Built for the terminal.</p>
+    <p class="foot-links"><a href="../docs/index.html">Docs</a> · <a href="../docs/reference.html">Reference</a> · <a href="../docs/troubleshooting.html">Troubleshooting</a></p>
+  </div>
+</footer>
+<script src="../data.js"></script>
+<script src="../runs.js"></script>
+<script src="../app.js"></script>
+</body>
+</html>
