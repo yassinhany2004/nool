@@ -175,9 +175,12 @@ h1{font-size:clamp(2.05rem,5.4vw,3.55rem); letter-spacing:-.035em; margin:0 0 18
 @keyframes fade{from{opacity:0; transform:translateY(4px)} to{opacity:1; transform:none}}
 
 /* install steps */
-.steps{list-style:none; counter-reset:s; padding:0; margin:0; display:grid; gap:12px}
+/* minmax(0,1fr) and min-width:0 are load-bearing: a grid item's automatic
+   minimum is its content, so one long line inside a step widened the track past
+   the container and the whole page scrolled sideways on a phone. */
+.steps{list-style:none; counter-reset:s; padding:0; margin:0; display:grid; grid-template-columns:minmax(0,1fr); gap:12px}
 .steps li{
-  counter-increment:s; position:relative; padding:18px 18px 6px 58px;
+  counter-increment:s; position:relative; padding:18px 18px 6px 58px; min-width:0;
   background:var(--panel); border:1px solid var(--line); border-radius:var(--r);
 }
 .steps li::before{
