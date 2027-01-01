@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Skills · nool docs</title>
+<meta name="description" content="nool documentation: skills">
+<meta name="theme-color" content="#0b0d10">
+<meta property="og:title" content="Skills · nool docs">
+<meta property="og:description" content="nool documentation: skills">
+<meta property="og:type" content="website">
+<link rel="icon" href="../favicon.svg">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="a11y.skip">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="../index.html" aria-label="nool home">
+      <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><rect x="1.4" y="1.4" width="29.2" height="29.2" rx="8" stroke="currentColor" stroke-width="1.5" fill="none" opacity=".4"/><path d="M10 11l5 4.6-5 4.6" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 20.4h5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <span>nool</span><span class="ver">0.1</span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="../index.html#features">Features</a>
+      <a href="../index.html#install">Install</a>
+      <a href="../docs/index.html" class="is-on">Docs</a>
+      <a href="../index.html#personas">Personas</a>
+      <a href="../index.html#providers">Providers</a>
+    </nav>
+    <div class="head-actions">
+      
+      <a class="btn btn-sm" href="../index.html#install">Get nool</a>
+      <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="wrap docs-layout"><aside class="docs-side">
+  <button class="side-toggle" type="button" aria-expanded="false">Docs menu</button>
+  <nav class="docs-menu"><a href="index.html">Getting started</a><a href="install.html">Install</a><a href="providers.html">Providers and keys</a><a href="personas.html">Personas</a><a href="tools.html">Tools</a><a href="skills.html" class="is-on">Skills</a><a href="sessions.html">Sessions</a><a href="commands.html">Commands</a><a href="config.html">Config files</a><a href="reference.html">Reference</a><a href="troubleshooting.html">Troubleshooting</a><a href="faq.html">FAQ</a></nav>
+</aside>
+<article class="prose">
+<p class="crumb"><a href="../index.html">Home</a> / <a href="index.html">Docs</a> / Skills</p>
+<h1>Skills</h1>
+<p>A skill is a procedure the agent can load and follow: a short frontmatter block and a body of numbered steps written against nool's own tools. Skills cost nothing until they are used, so the agent can know about all of them without carrying them in every request.</p>
+
+<h2>Using them</h2>
+<pre><code>/skills                 list every skill, numbered, with where it came from
+/skill review            load and run a skill
+/skill 5                 or by number
+/skill debug the CI job  load it with a note appended</code></pre>
+<p>From the shell, for a one-shot:</p>
+<pre><code>nool --skill review -p "review the diff against main"
+nool skills             list them outside a session</code></pre>
+<p>The names of all skills are listed in the system prompt with one line each, so the agent can also follow one on its own when the request matches, and will say which one it used.</p>
+
+<h2>Where they live</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Location</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>skills/&lt;name&gt;/SKILL.md</code></td><td>built in, shipped with the tool</td></tr>
+<tr><td><code>~/.nool/skills/&lt;name&gt;/SKILL.md</code></td><td>yours, available in every project</td></tr>
+<tr><td><code>&lt;project&gt;/.nool/skills/&lt;name&gt;/SKILL.md</code></td><td>this project only; wins over the other two</td></tr>
+</tbody></table></div>
+
+<h2>The fourteen built-in skills</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Skill</th><th>What it makes the agent do</th><th>Comes from</th></tr></thead>
+<tbody>
+<tr><td><code>init</code></td><td>read the project and write a <code>NOOL.md</code> a contributor can follow</td><td>Claude Code <code>/init</code>, Codex <code>/init</code></td></tr>
+<tr><td><code>review</code></td><td>review the working diff for bugs and risks, no edits</td><td>Claude Code <code>/review</code>, <code>/code-review</code>; Codex <code>/review</code></td></tr>
+<tr><td><code>debug</code></td><td>reproduce, isolate, fix, prove</td><td>Claude Code <code>/debug</code></td></tr>
+<tr><td><code>test</code></td><td>find the real test command, run it, fix failures</td><td>shared workflow</td></tr>
+<tr><td><code>commit</code></td><td>stage deliberately and write a message that matches the diff</td><td>Claude Code <code>/commit</code>, Codex commit flow</td></tr>
+<tr><td><code>pr</code></td><td>draft a PR body from the branch diff</td><td>Codex and Claude Code PR workflows</td></tr>
+<tr><td><code>pr-comments</code></td><td>work through review comments and answer each</td><td>Claude Code <code>/pr-comments</code></td></tr>
+<tr><td><code>security-review</code></td><td>hunt real vulnerabilities in the change</td><td>Claude Code <code>/security-review</code></td></tr>
+<tr><td><code>plan</code></td><td>produce an ordered plan and stop before coding</td><td>Claude Code plan mode, Codex planning prompts</td></tr>
+<tr><td><code>refactor</code></td><td>restructure with tests as the safety net</td><td>shared discipline</td></tr>
+<tr><td><code>perf</code></td><td>measure, change one thing, measure again</td><td>shared workflow</td></tr>
+<tr><td><code>explain</code></td><td>explain code from the files, with line references</td><td>common explain prompt</td></tr>
+<tr><td><code>docs</code></td><td>write docs that match the code as it is now</td><td>shared workflow</td></tr>
+<tr><td><code>release-notes</code></td><td>turn commits since the last tag into readable notes</td><td>Codex and Claude Code changelog flows</td></tr>
+</tbody></table></div>
+
+<h2>What was adapted, and what was dropped</h2>
+<p>Claude Code and Codex ship skills and commands that assume capabilities nool does not have. Rather than copying files that would quietly do nothing, each one was either rewritten against nool's tools or left out:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Their feature</th><th>In nool</th></tr></thead>
+<tbody>
+<tr><td><code>/init</code>, <code>/review</code>, <code>/debug</code>, <code>/commit</code>, <code>/pr-comments</code>, <code>/security-review</code></td><td>rewritten as skills with the same intent, using <code>bash</code>, <code>read</code>, <code>grep</code>, <code>edit</code></td></tr>
+<tr><td>plan mode</td><td>the <code>plan</code> skill: the agent writes the plan and stops, but there is no enforced mode</td></tr>
+<tr><td><code>AGENTS.md</code> / <code>CLAUDE.md</code></td><td>read as project instructions on every session (<code>NOOL.md</code> too)</td></tr>
+<tr><td>subagents, <code>/agents</code></td><td>dropped: nool has one agent loop. The second-opinion model (<code>/second</code>, <code>/ask2</code>) covers the "ask another model" case</td></tr>
+<tr><td>MCP servers, hooks, plugins</td><td>dropped: no plugin surface, and the shell covers most of what they wrap</td></tr>
+<tr><td>permission modes, allow-lists, <code>/doctor</code> permission audit</td><td>dropped: there is no approval layer to configure</td></tr>
+<tr><td><code>/compact</code></td><td>not needed: history is trimmed automatically</td></tr>
+<tr><td><code>/run</code>, <code>/verify</code> (launch the app)</td><td>dropped: no app-launch harness. <code>bash</code> plus the project's own commands does the job</td></tr>
+<tr><td><code>/usage</code>, <code>/cost</code>, billing</td><td>dropped: nool shows tokens per turn and has no account</td></tr>
+<tr><td><code>/vim</code>, <code>/terminal-setup</code>, editor bindings</td><td>dropped: terminal UI belongs to your terminal</td></tr>
+<tr><td>image input, attachments</td><td>dropped: the tools are text and shell only</td></tr>
+</tbody></table></div>
+<div class="note">The bodies are written for nool, not copied. They are also shorter on purpose: a skill that cannot be followed with the eight tools in <a href="tools.html">Tools</a> does not belong here.</div>
+
+<h2>Writing your own</h2>
+<pre><code>~/.nool/skills/deploy/SKILL.md
+
+---
+name: deploy
+description: Ship the current branch to staging and verify it.
+when: The user asks to deploy, or after a merge to main.
+tools: bash, read
+source: our team runbook
+---
+1. Run the test suite first: `npm test`. Stop on failure.
+2. Build: `npm run build`.
+3. Push: `./scripts/deploy.sh staging`.
+4. Verify: `curl -fsS https://staging.example.com/health` returns ok.
+5. Report the version, the health check, and the rollback command.</code></pre>
+<p>Frontmatter fields: <code>name</code>, <code>description</code> (shown in <code>/skills</code> and in the system prompt), <code>when</code>, <code>tools</code> (informational), <code>source</code> (where the idea came from). The body is what the agent receives when the skill is loaded, so write it as instructions to the agent: numbered, specific, with real commands and a definition of done.</p>
+<p>Same folder shape as the Agent Skills standard Claude Code documents, so a skill folder moves between the two tools; only the tool names inside the body need changing.</p>
+
+<nav class="pager"><a class="pg-prev" href="tools.html"><span>Previous</span><b>Tools</b></a><a class="pg-next" href="sessions.html"><span>Next</span><b>Sessions</b></a></nav>
+</article>
+</div></main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <div class="foot-brand">
+      <svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><rect x="1.4" y="1.4" width="29.2" height="29.2" rx="8" stroke="currentColor" stroke-width="1.5" fill="none" opacity=".4"/><path d="M10 11l5 4.6-5 4.6" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 20.4h5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <span>nool <span class="ver">0.1.0</span></span>
+    </div>
+    <p data-i18n="foot.note">One file, your providers, your personas. Built for the terminal.</p>
+    <p class="foot-links"><a href="../docs/index.html">Docs</a> · <a href="../docs/reference.html">Reference</a> · <a href="../docs/troubleshooting.html">Troubleshooting</a></p>
+  </div>
+</footer>
+<script src="../data.js"></script>
+<script src="../runs.js"></script>
+<script src="../app.js"></script>
+</body>
+</html>
