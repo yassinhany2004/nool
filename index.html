@@ -57,31 +57,39 @@
 
     <div class="term" aria-label="Example session">
       <div class="term-bar"><span class="d"></span><span class="d"></span><span class="d"></span><span class="term-title">nool — ~/projects/notes</span></div>
-      <pre class="term-body"><span class="t-mute">$ nool</span>
-<span class="t-brand">nool</span> <span class="t-mute">0.1.0 · terminal coding agent</span>
-  <span class="t-mute">provider</span> CoArena <span class="t-mute">(chat) key set</span>
-  <span class="t-mute">model   </span> deepseek-v4-1-flash-1017
-  <span class="t-mute">persona </span> 👨‍💻 Senior Developer
-  <span class="t-mute">cwd     </span> ~/projects/notes
+      <pre class="term-body"><span class="t-mute">┌────────────────────────────────────────────┐</span>
+<span class="t-mute">│</span> <span class="t-mute">&gt;_</span> <span class="t-b">nool</span> <span class="t-mute">0.1.0</span>                               <span class="t-mute">│</span>
+<span class="t-mute">│</span>                                             <span class="t-mute">│</span>
+<span class="t-mute">│</span> <span class="t-mute">model:     </span>CoArena / deepseek-v4.1-flash    <span class="t-mute">│</span>
+<span class="t-mute">│</span> <span class="t-mute">directory: </span>~/projects/notes                 <span class="t-mute">│</span>
+<span class="t-mute">│</span> <span class="t-mute">persona:   </span>Senior Developer                 <span class="t-mute">│</span>
+<span class="t-mute">│</span>                                             <span class="t-mute">│</span>
+<span class="t-mute">│</span> <span class="t-mute">? for shortcuts, /help for everything</span>       <span class="t-mute">│</span>
+<span class="t-mute">└────────────────────────────────────────────┘</span>
 
-<span class="t-cyan">›</span> add a slugify() helper, cover it with tests, run them
+<span class="t-cyan">›</span> add a slugify helper, cover it with tests, run them
 
-<span class="t-mag">◆</span> <span class="t-b">ls</span>  <span class="t-mute">.</span>
-    <span class="t-mute">6 entries</span>
-<span class="t-mag">◆</span> <span class="t-b">read</span>  <span class="t-mute">utils.py</span>
-    <span class="t-mute">12 lines</span>
-<span class="t-mag">◆</span> <span class="t-b">edit</span>  <span class="t-mute">utils.py</span>
-    <span class="t-mute">edited utils.py</span> <span class="t-green">(+11/-0)</span>
-<span class="t-mag">◆</span> <span class="t-b">write</span>  <span class="t-mute">tests/test_utils.py</span>
-    <span class="t-mute">created tests/test_utils.py</span> <span class="t-green">(+18 lines)</span>
-<span class="t-mag">◆</span> <span class="t-b">bash</span>  <span class="t-mute">python3 -m unittest discover -s tests -v</span>
-    test_basic ... ok
-    test_punctuation ... ok
-    test_accents ... ok
-    <span class="t-green">exit 0</span>
+<span class="t-green">•</span> <span class="t-b">Listed </span><span class="t-mute">.  (4 entries)</span>
+    <span class="t-mute">tests/  test_utils.py  README.md  utils.py</span>
+<span class="t-green">•</span> <span class="t-b">Read </span><span class="t-mute">utils.py  (72 lines)</span>
+<span class="t-green">•</span> <span class="t-b">Plan updated</span>
+    <span class="t-mute">[~] add slugify() to utils.py</span>
+    <span class="t-mute">[ ] cover it with unit tests</span>
+    <span class="t-mute">[ ] run the test suite</span>
+<span class="t-green">•</span> <span class="t-b">Edited </span><span class="t-mute">utils.py  </span><span class="t-green">(+11/-0)</span>
+    <span class="t-cyan">@@ -1,3 +1,14 @@</span>
+    <span class="t-mute"> """Small text helpers."""</span>
+    <span class="t-green">+def slugify(text: str) -&gt; str:</span>
+    <span class="t-green">+    text = unicodedata.normalize("NFKD", text)</span>
+    <span class="t-green">+    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")</span>
+<span class="t-green">•</span> <span class="t-b">Wrote </span><span class="t-mute">tests/test_utils.py  </span><span class="t-green">(+18)</span>
+<span class="t-green">•</span> <span class="t-b">Ran </span><span class="t-mute">python3 -m unittest discover -s tests</span>
+    <span class="t-mute">Ran 3 tests in 0.002s</span>
+    <span class="t-green">OK</span>
+    <span class="t-mute">exit 0</span>
 
-Done. <code>slugify()</code> is in utils.py, three tests pass.
-<span class="t-mute">· 14.7k in · 1.4k out · 6.2s</span><span class="caret">▌</span></pre>
+slugify() is in utils.py and three tests pass.
+<span class="t-mute">91% context left · CoArena / deepseek-v4.1-flash · /help</span></pre>
     </div>
   </div>
   <div class="wrap stats">
@@ -239,7 +247,7 @@ Done. <code>slugify()</code> is in utils.py, three tests pass.
 <section class="section" id="providers">
   <div class="wrap">
     <h2 data-i18n="prov.title">Your providers, your keys</h2>
-    <p class="sub" data-i18n="prov.sub">Five providers and 54 models, read from <code>data/providers.json</code>. Keys live in <code>~/.nool/keys.json</code> and are keyed per provider id, so two accounts on the same base URL stay separate.</p>
+    <p class="sub" data-i18n="prov.sub">6 providers and 56 models, read from <code>data/providers.json</code>. Keys live in <code>~/.nool/keys.json</code> and are keyed per provider id, so two accounts on the same base URL stay separate.</p>
     <div class="prov-grid" id="provGrid"></div>
     <div class="callout">
       <h3 data-i18n="prov.note.t">Two things that trip up other clients</h3>
