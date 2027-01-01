@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Troubleshooting · nool docs</title>
+<meta name="description" content="nool documentation: troubleshooting">
+<meta name="theme-color" content="#0b0d10">
+<meta property="og:title" content="Troubleshooting · nool docs">
+<meta property="og:description" content="nool documentation: troubleshooting">
+<meta property="og:type" content="website">
+<link rel="icon" href="../favicon.svg">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="a11y.skip">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="../index.html" aria-label="nool home">
+      <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><rect x="1.4" y="1.4" width="29.2" height="29.2" rx="8" stroke="currentColor" stroke-width="1.5" fill="none" opacity=".4"/><path d="M10 11l5 4.6-5 4.6" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 20.4h5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <span>nool</span><span class="ver">0.1</span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="../index.html#features">Features</a>
+      <a href="../index.html#install">Install</a>
+      <a href="../docs/index.html" class="is-on">Docs</a>
+      <a href="../index.html#personas">Personas</a>
+      <a href="../index.html#providers">Providers</a>
+    </nav>
+    <div class="head-actions">
+      
+      <a class="btn btn-sm" href="../index.html#install">Get nool</a>
+      <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="wrap docs-layout"><aside class="docs-side">
+  <button class="side-toggle" type="button" aria-expanded="false">Docs menu</button>
+  <nav class="docs-menu"><a href="index.html">Getting started</a><a href="install.html">Install</a><a href="providers.html">Providers and keys</a><a href="personas.html">Personas</a><a href="tools.html">Tools</a><a href="sessions.html">Sessions</a><a href="commands.html">Commands</a><a href="config.html">Config files</a><a href="reference.html">Reference</a><a href="troubleshooting.html" class="is-on">Troubleshooting</a><a href="faq.html">FAQ</a></nav>
+</aside>
+<article class="prose">
+<p class="crumb"><a href="../index.html">Home</a> / <a href="index.html">Docs</a> / Troubleshooting</p>
+<h1>Troubleshooting</h1>
+<p>Every message below is the one nool actually prints, followed by what causes it and what to do.</p>
+
+<h2>Provider and key</h2>
+<h3><code>HTTP 401: ...</code> or <code>key rejected for CoArena</code></h3>
+<p>The request reached the provider and it refused the credential. Check with <code>nool key list</code>, then set it again with <code>nool key set CoArena</code>. If two of your providers share a base URL, make sure the key went to the right one: keys are stored per provider id, and <code>nool key list</code> shows which id has one.</p>
+
+<h3><code>HTTP 404: ...</code></h3>
+<p>The base URL or the model id is wrong. Confirm both:</p>
+<pre><code>nool providers            # base_url and model ids per provider
+nool doctor --ping CoArena</code></pre>
+
+<h3><code>HTTP 429: ...</code></h3>
+<p>Rate limited. nool already retried twice with backoff. If you are on a free tier that allows one request at a time, space requests out:</p>
+<pre><code>NOOL_REQUEST_DELAY=8 nool</code></pre>
+<p>Or set <code>"request_delay": 8</code> in <code>~/.nool/config.json</code>. Stop retrying on a provider that keeps throttling; the account is the limit, not the client.</p>
+
+<h3><code>HTTP 400 ... temperature ...</code></h3>
+<p>Some models reject a temperature. nool drops the field and retries the same request once, so you should not see this twice. To stop sending it at all: <code>/temp auto</code>.</p>
+
+<h3><code>no key saved for &lt;provider&gt; yet</code></h3>
+<p>The selected provider expects a key and none is stored. <code>nool key set &lt;provider&gt;</code>, or set <code>NOOL_API_KEY</code>.</p>
+
+<h3>A request hangs and nothing streams</h3>
+<p>The spinner shows while the provider is thinking. If it never returns, the provider is slow or queued; the request is cut off at <code>timeout</code> (300s by default) with a clear error. Ctrl+C cancels immediately and keeps the session intact. Lower <code>timeout</code> in <code>config.json</code> if your provider often stalls.</p>
+
+<h2>Files and edits</h2>
+<h3><code>old_string not found in file</code></h3>
+<p>The model tried to edit text that is not there, usually because it guessed from memory instead of reading. It gets this message and the file's line count, and normally reads the file next. If it keeps failing, tell it to read the file first, or ask for the change in smaller pieces.</p>
+
+<h3><code>old_string matches N times</code></h3>
+<p>The anchor is ambiguous. The fix is more surrounding context, or <code>replace_all</code>. The model sees the same message.</p>
+
+<h3>An edit looks wrong afterwards</h3>
+<p>There is no undo. Use <code>git diff</code>; if the project is not in git, that is the first thing to fix. Edits preserve the file's line endings and are written in place.</p>
+
+<h3><code>ERROR: ... looks like a binary file</code></h3>
+<p><code>read</code> refuses binaries. That is intentional: ask for a text file, or use the shell (<code>file</code>, <code>head -c</code>) instead.</p>
+
+<h2>Shell and platform</h2>
+<h3><code>'python3' is not recognized</code> on Windows</h3>
+<p>Windows usually has <code>python.exe</code> or <code>py</code>, not <code>python3.exe</code>. nool puts a <code>python3</code> shim in <code>~/.nool/bin</code> first on PATH for tool commands. If that failed, check <code>nool doctor</code> shows the shim directory, and tell the model to use <code>python</code>.</p>
+
+<h3>Commands behave differently from my terminal</h3>
+<p>The <code>bash</code> tool runs a non-interactive shell, not your interactive one: no aliases, no prompt, no shell functions. On Windows it uses Git Bash when installed, otherwise PowerShell, otherwise <code>cmd</code>. <code>nool doctor</code> prints which, and <code>shell</code> in the config pins it.</p>
+
+<h3>A long command is killed</h3>
+<p>Tool commands stop at <code>timeout</code> (120s by default, 900s maximum) and the whole process tree is killed. Ask for a shorter command, a background run with a log file, or raise the tool's <code>timeout</code> argument.</p>
+
+<h2>Sessions</h2>
+<h3><code>nool -c</code> opened the wrong session</h3>
+<p>It takes the most recently updated one, which may be a one-shot from another directory. Use <code>nool sessions</code> and <code>nool --resume &lt;id&gt;</code>.</p>
+
+<h3>The agent forgot the beginning of a long session</h3>
+<p>History is trimmed at about 900,000 characters per request. Start a new session and give it a short brief; the files are still on disk.</p>
+
+<h2>Install</h2>
+<h3><code>nool</code> is not recognised</h3>
+<p>PATH changes only reach new terminals. Open one, or run <code>%LOCALAPPDATA%\nool\nool.cmd</code> (Windows) or <code>~/.local/bin/nool</code> directly.</p>
+
+<h3>Colours look wrong or the output is garbled</h3>
+<p><code>nool --no-color</code> or <code>NO_COLOR=1</code> turns off ANSI. On Windows, nool enables virtual terminal processing itself; in a very old console, plain output is the reliable option.</p>
+
+<h3>Where do I report a bug?</h3>
+<p>Run <code>nool doctor</code>, copy its output, and include the exact message from the terminal. It shows the interpreter, the data files, the shell and the key status without exposing a key.</p>
+
+<nav class="pager"><a class="pg-prev" href="reference.html"><span>Previous</span><b>Reference</b></a><a class="pg-next" href="faq.html"><span>Next</span><b>FAQ</b></a></nav>
+</article>
+</div></main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <div class="foot-brand">
+      <svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><rect x="1.4" y="1.4" width="29.2" height="29.2" rx="8" stroke="currentColor" stroke-width="1.5" fill="none" opacity=".4"/><path d="M10 11l5 4.6-5 4.6" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 20.4h5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <span>nool <span class="ver">0.1.0</span></span>
+    </div>
+    <p data-i18n="foot.note">One file, your providers, your personas. Built for the terminal.</p>
+    <p class="foot-links"><a href="../docs/index.html">Docs</a> · <a href="../docs/reference.html">Reference</a> · <a href="../docs/troubleshooting.html">Troubleshooting</a></p>
+  </div>
+</footer>
+<script src="../data.js"></script>
+<script src="../runs.js"></script>
+<script src="../app.js"></script>
+</body>
+</html>
