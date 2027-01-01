@@ -175,6 +175,21 @@
     renderProviders();
   }
 
+  /* tables: label every cell from its column head so narrow screens can stack them */
+  function decorateTables() {
+    document.querySelectorAll(".prose table").forEach(function (t) {
+      var heads = [];
+      t.querySelectorAll("thead th").forEach(function (th) { heads.push(th.textContent.trim()); });
+      if (!heads.length) return;
+      t.querySelectorAll("tbody tr").forEach(function (tr) {
+        Array.prototype.forEach.call(tr.children, function (td, i) {
+          if (heads[i]) td.setAttribute("data-label", heads[i]);
+        });
+      });
+    });
+  }
+  decorateTables();
+
   /* docs sidebar (mobile) */
   var side = document.querySelector(".docs-side");
   var sideBtn = document.querySelector(".side-toggle");
