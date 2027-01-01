@@ -39,18 +39,35 @@
 <main id="main">
 <div class="wrap docs-layout"><aside class="docs-side">
   <button class="side-toggle" type="button" aria-expanded="false">Docs menu</button>
-  <nav class="docs-menu"><a href="index.html">Getting started</a><a href="install.html">Install</a><a href="providers.html">Providers and keys</a><a href="personas.html">Personas</a><a href="tools.html">Tools</a><a href="skills.html">Skills</a><a href="sessions.html">Sessions</a><a href="commands.html" class="is-on">Commands</a><a href="config.html">Config files</a><a href="reference.html">Reference</a><a href="troubleshooting.html">Troubleshooting</a><a href="faq.html">FAQ</a></nav>
+  <nav class="docs-menu"><a href="index.html">Getting started</a><a href="install.html">Install</a><a href="providers.html">Providers and keys</a><a href="personas.html">Personas</a><a href="tools.html">Tools</a><a href="skills.html">Skills</a><a href="sessions.html">Sessions</a><a href="import.html">Importing conversations</a><a href="commands.html" class="is-on">Commands</a><a href="codex.html">Codex-style interface</a><a href="config.html">Config files</a><a href="reference.html">Reference</a><a href="troubleshooting.html">Troubleshooting</a><a href="faq.html">FAQ</a></nav>
 </aside>
 <article class="prose">
 <p class="crumb"><a href="../index.html">Home</a> / <a href="index.html">Docs</a> / Commands</p>
 <h1>Commands</h1>
 <p>Two surfaces: slash commands inside a session, and flags for the <code>nool</code> command itself.</p>
 
+<h2>From the shell</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Command</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>nool import &lt;file&gt;</code></td><td>turn an exported conversation file into sessions; <code>-</code> reads stdin. <a href="import.html">Details</a></td></tr>
+<tr><td><code>nool sessions</code></td><td>list saved sessions, imported ones included</td></tr>
+<tr><td><code>nool --resume &lt;n|id&gt;</code></td><td>open a session by its list number or id prefix</td></tr>
+<tr><td><code>nool setup</code></td><td>pick a provider, paste a key, choose a persona</td></tr>
+</tbody></table></div>
+
 <h2>Inside a session</h2>
 <div class="table-wrap"><table>
 <thead><tr><th>Command</th><th>What it does</th></tr></thead>
 <tbody>
-<tr><td><code>/help</code></td><td>the command list</td></tr>
+<tr><td><code>?</code>, <code>/help</code></td><td>shortcuts, then the full command list</td></tr>
+<tr><td><code>/status</code></td><td>session id, directory, provider, model, persona, key source, tokens, skills, second model</td></tr>
+<tr><td><code>/diff</code></td><td>the working tree diff, rendered with +/-</td></tr>
+<tr><td><code>/undo</code></td><td>revert the files the last turn changed</td></tr>
+<tr><td><code>/compact</code></td><td>trim the history now and report what was dropped</td></tr>
+<tr><td><code>/permissions</code></td><td>why there is nothing to configure: no approvals, no sandbox</td></tr>
+<tr><td><code>/mcp</code></td><td>not supported, and what to use instead</td></tr>
+<tr><td><code>@path</code></td><td>in any message, pulls that file's contents into the turn</td></tr>
 <tr><td><code>/persona</code></td><td>list all personas, numbered, built-in and yours</td></tr>
 <tr><td><code>/persona 5</code> · <code>/persona review</code></td><td>select by number, name or id</td></tr>
 <tr><td><code>/provider</code></td><td>list providers with protocol, model count and key status</td></tr>
@@ -70,7 +87,7 @@
 <tr><td><code>/cd src</code> · <code>/pwd</code></td><td>change or print the working directory</td></tr>
 <tr><td><code>/plan</code></td><td>the current todo list</td></tr>
 <tr><td><code>/context</code></td><td>the system prompt the model actually receives</td></tr>
-<tr><td><code>/init</code></td><td>ask the agent to scan the project and write <code>NOOL.md</code></td></tr>
+<tr><td><code>/init</code></td><td>scan the project and write <code>AGENTS.md</code> (the Codex convention; <code>NOOL.md</code> is read too)</td></tr>
 <tr><td><code>/exit</code>, <code>/quit</code></td><td>save and leave</td></tr>
 </tbody></table></div>
 <p>Anything that does not start with <code>/</code> is sent to the agent. End a line with <code>\</code> to continue on the next one, and press Ctrl+C once to cancel a turn that is running.</p>
@@ -125,7 +142,7 @@ nool --persona builtin-developer-ar --provider Jarvis
 # is the key still good?
 nool doctor --ping Jarvis</code></pre>
 
-<nav class="pager"><a class="pg-prev" href="sessions.html"><span>Previous</span><b>Sessions</b></a><a class="pg-next" href="config.html"><span>Next</span><b>Config files</b></a></nav>
+<nav class="pager"><a class="pg-prev" href="import.html"><span>Previous</span><b>Importing conversations</b></a><a class="pg-next" href="codex.html"><span>Next</span><b>Codex-style interface</b></a></nav>
 </article>
 </div></main>
 <footer class="site-foot">
