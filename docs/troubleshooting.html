@@ -46,6 +46,9 @@
 <h1>Troubleshooting</h1>
 <p>Every message below is the one nool actually prints, followed by what causes it and what to do.</p>
 
+<h2>Every turn fails with 401 after picking a model</h2>
+<p>The model you picked belongs to a provider that has no key. <code>/model</code> lists every provider's models and prints each provider's key status, so pick a model under a provider marked <em>key set</em>, or paste a key right there: <code>/key &lt;provider&gt;</code>. The session header and the first turn tell you once when the current provider has no key; it does not repeat every turn.</p>
+
 <h2>Provider and key</h2>
 <h3><code>HTTP 401: ...</code> or <code>key rejected for CoArena</code></h3>
 <p>The request reached the provider and it refused the credential. Check with <code>nool key list</code>, then set it again with <code>nool key set CoArena</code>. If two of your providers share a base URL, make sure the key went to the right one: keys are stored per provider id, and <code>nool key list</code> shows which id has one.</p>
