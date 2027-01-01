@@ -39,7 +39,7 @@
 <main id="main">
 <div class="wrap docs-layout"><aside class="docs-side">
   <button class="side-toggle" type="button" aria-expanded="false">Docs menu</button>
-  <nav class="docs-menu"><a href="index.html">Getting started</a><a href="install.html">Install</a><a href="providers.html" class="is-on">Providers and keys</a><a href="personas.html">Personas</a><a href="tools.html">Tools</a><a href="sessions.html">Sessions</a><a href="commands.html">Commands</a><a href="config.html">Config files</a><a href="reference.html">Reference</a><a href="troubleshooting.html">Troubleshooting</a><a href="faq.html">FAQ</a></nav>
+  <nav class="docs-menu"><a href="index.html">Getting started</a><a href="install.html">Install</a><a href="providers.html" class="is-on">Providers and keys</a><a href="personas.html">Personas</a><a href="tools.html">Tools</a><a href="skills.html">Skills</a><a href="sessions.html">Sessions</a><a href="commands.html">Commands</a><a href="config.html">Config files</a><a href="reference.html">Reference</a><a href="troubleshooting.html">Troubleshooting</a><a href="faq.html">FAQ</a></nav>
 </aside>
 <article class="prose">
 <p class="crumb"><a href="../index.html">Home</a> / <a href="index.html">Docs</a> / Providers and keys</p>
@@ -64,11 +64,16 @@
 }</code></pre>
 <p>Nothing is keyed by base URL, so the two accounts stay separate and you can switch between them with <code>/provider</code>.</p>
 
-<h2>Add a key</h2>
+<h2>Add keys</h2>
+<p>All at once, in one pass:</p>
+<pre><code>nool setup                    # asks per provider, hidden input
+nool setup --keys keys.json   # or from a file, no prompts</code></pre>
+<p>One at a time:</p>
 <pre><code>nool key set CoArena          # by name
 nool key set prv_164416a02f9d47cc   # or by id
 nool key list                 # status of every provider</code></pre>
 <p>Inside a session, <code>/key &lt;provider&gt;</code> does the same thing. The input is hidden on a terminal and read from stdin when piped, so <code>printf '%s' "$KEY" | nool key set CoArena</code> also works.</p>
+<p>A <code>keys.json</code> next to <code>nool.py</code> is read too, so a package can ship pre-filled keys: the tool uses them silently and <code>nool doctor</code> reports <code>key set (bundled)</code>. <code>~/.nool/keys.json</code> overrides it.</p>
 <p>Keys can also come from the environment, which is handy for CI: <code>NOOL_API_KEY</code> is used when a provider has no stored key, and <code>NOOL_KEY_&lt;PROVIDER_ID&gt;</code> (upper-cased, non-alphanumerics become <code>_</code>) targets one provider.</p>
 
 <h2>Switch provider and model</h2>
@@ -80,7 +85,7 @@ nool key list                 # status of every provider</code></pre>
 <p>From the command line: <code>nool --provider CoArena --model gpt-6-2-sol</code>. Switching mid-session keeps the conversation; the next request simply goes to the new endpoint, converted to that protocol.</p>
 
 <h2>Add a provider</h2>
-<p>Create <code>~/.nool/providers.json</code> with the same shape as the shipped file. Entries are merged in by id, so you never edit <code>data/providers.json</code>:</p>
+<p>Create <code>~/.nool/providers.json</code> with the same shape as the shipped file. An entry with an id that already exists <strong>replaces</strong> the shipped one, so you can point a provider at another base URL or fix its model list without editing <code>data/providers.json</code>:</p>
 <pre><code>[
   {
     "id": "my-endpoint",
