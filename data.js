@@ -862,54 +862,73 @@ window.NOOL_DATA = {
    "api": "Chat Completions",
    "base_url": "https://coarena.ai/api/v1",
    "default_model": "deepseek-v4-1-flash-1017",
+   "notes": [],
+   "rate_limit": "",
+   "key_prefix": "",
    "models": [
     {
      "id": "deepseek-v4-1-flash-1017",
      "name": "deepseek-v4-1-flash-1017",
      "ctx": 1000000,
-     "out": 128000
+     "out": 128000,
+     "note": "",
+     "endpoint": ""
     },
     {
      "id": "gpt-6-1-sol",
      "name": "gpt-6-1-sol",
      "ctx": 1050000,
-     "out": 128000
+     "out": 128000,
+     "note": "",
+     "endpoint": ""
     },
     {
      "id": "gpt-6-1-terra",
      "name": "gpt-6-1-terra",
      "ctx": 1050000,
-     "out": 128000
+     "out": 128000,
+     "note": "",
+     "endpoint": ""
     },
     {
      "id": "gpt-6-2-astra",
      "name": "gpt-6-2-astra",
      "ctx": 1050000,
-     "out": 128000
+     "out": 128000,
+     "note": "",
+     "endpoint": ""
     },
     {
      "id": "gpt-6-2-sol",
      "name": "gpt-6-2-sol",
      "ctx": 1050000,
-     "out": 128000
+     "out": 128000,
+     "note": "",
+     "endpoint": ""
     },
     {
      "id": "gpt-6-3-astra",
      "name": "gpt-6-3-astra",
      "ctx": 128000,
-     "out": 16384
+     "out": 16384,
+     "note": "",
+     "endpoint": ""
     },
     {
      "id": "gpt-6-astra",
      "name": "gpt-6-astra",
      "ctx": 1050000,
-     "out": 128000
+     "out": 128000,
+     "note": "",
+     "endpoint": ""
     },
     {
      "id": "gpt-6-luna",
      "name": "gpt-6-luna",
      "ctx": 1050000,
-     "out": 128000
+     "out": 128000,
+     "note": "",
+     "endpoint": ""
     }
    ]
   },
@@ -920,24 +939,33 @@ window.NOOL_DATA = {
    "api": "Responses API",
    "base_url": "https://jarvisai.to/v1",
    "default_model": "gpt-6.1-sol",
+   "notes": [],
+   "rate_limit": "",
+   "key_prefix": "",
    "models": [
     {
      "id": "gpt-6.1-sol",
      "name": "GPT-6.1 Sol (main balance)",
      "ctx": 128000,
-     "out": 4096
+     "out": 4096,
+     "note": "",
+     "endpoint": ""
     },
     {
      "id": "gpt-6-astra",
      "name": "GPT-6 Astra (daily allowance)",
      "ctx": 128000,
-     "out": 4096
+     "out": 4096,
+     "note": "",
+     "endpoint": ""
     },
     {
      "id": "gpt-6.3-astra",
      "name": "GPT-6.3 Astra (daily allowance)",
      "ctx": 128000,
-     "out": 4096
+     "out": 4096,
+     "note": "",
+     "endpoint": ""
     }
    ]
   },
@@ -948,204 +976,273 @@ window.NOOL_DATA = {
    "api": "Chat Completions",
    "base_url": "https://integrate.api.nvidia.com/v1",
    "default_model": "bigcode/starcoder2-15b",
+   "notes": [],
+   "rate_limit": "",
+   "key_prefix": "",
    "models": [
     {
      "id": "bigcode/starcoder2-15b",
      "name": "bigcode/starcoder2-15b",
      "ctx": 128000,
-     "out": 4096
+     "out": 4096,
+     "note": "",
+     "endpoint": ""
     },
     {
      "id": "fastino/gliner2-pii",
      "name": "fastino/gliner2-pii",
      "ctx": 128000,
-     "out": 4096
+     "out": 4096,
+     "note": "",
+     "endpoint": ""
     },
     {
      "id": "google/gemma-3-12b-it",
      "name": "google/gemma-3-12b-it",
      "ctx": 128000,
-     "out": 4096
+     "out": 4096,
+     "note": "",
+     "endpoint": ""
     },
     {
      "id": "google/gemma-3-4b-it",
      "name": "google/gemma-3-4b-it",
      "ctx": 128000,
-     "out": 4096
+     "out": 4096,
+     "note": "",
+     "endpoint": ""
     },
     {
      "id": "minimaxai/minimax-m3.1-flash",
      "name": "minimaxai/minimax-m3.1-flash",
      "ctx": 128000,
-     "out": 4096
+     "out": 4096,
+     "note": "",
+     "endpoint": ""
     },
     {
      "id": "moonshotai/kimi-k3.1-pro",
      "name": "moonshotai/kimi-k3.1-pro",
      "ctx": 1048576,
-     "out": 4096
+     "out": 4096,
+     "note": "",
+     "endpoint": ""
     },
     {
      "id": "nvidia/ai-synthetic-video-detector",
      "name": "nvidia/ai-synthetic-video-detector",
      "ctx": 128000,
-     "out": 4096
+     "out": 4096,
+     "note": "",
+     "endpoint": ""
     },
     {
      "id": "nvidia/cosmos-reason2-8b",
      "name": "nvidia/cosmos-reason2-8b",
      "ctx": 128000,
-     "out": 4096
+     "out": 4096,
+     "note": "",
+     "endpoint": ""
     },
     {
      "id": "nvidia/embed-qa-4",
      "name": "nvidia/embed-qa-4",
      "ctx": 128000,
-     "out": 4096
+     "out": 4096,
+     "note": "",
+     "endpoint": ""
     },
     {
      "id": "nvidia/ising-calibration-1.5-31b",
      "name": "nvidia/ising-calibration-1.5-31b",
      "ctx": 128000,
-     "out": 4096
+     "out": 4096,
+     "note": "",
+     "endpoint": ""
     },
     {
      "id": "nvidia/llama-3.1-nemoguard-8b-topic-control",
      "name": "nvidia/llama-3.1-nemoguard-8b-topic-control",
      "ctx": 128000,
-     "out": 4096
+     "out": 4096,
+     "note": "",
+     "endpoint": ""
     },
     {
      "id": "nvidia/llama-3.1-nemotron-safety-guard-8b-v3",
      "name": "nvidia/llama-3.1-nemotron-safety-guard-8b-v3",
      "ctx": 128000,
-     "out": 4096
+     "out": 4096,
+     "note": "",
+     "endpoint": ""
     },
     {
      "id": "nvidia/llama-3.2-nemoretriever-1b-vlm-embed-v1",
      "name": "nvidia/llama-3.2-nemoretriever-1b-vlm-embed-v1",
      "ctx": 128000,
-     "out": 4096
+     "out": 4096,
+     "note": "",
+     "endpoint": ""
     },
     {
      "id": "nvidia/llama-3.2-nv-embedqa-1b-v1",
      "name": "nvidia/llama-3.2-nv-embedqa-1b-v1",
      "ctx": 128000,
-     "out": 4096
+     "out": 4096,
+     "note": "",
+     "endpoint": ""
     },
     {
      "id": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
      "name": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
      "ctx": 128000,
-     "out": 4096
+     "out": 4096,
+     "note": "",
+     "endpoint": ""
     },
     {
      "id": "nvidia/nemotron-3-ultra-550b-a55b",
      "name": "nvidia/nemotron-3-ultra-550b-a55b",
      "ctx": 128000,
-     "out": 4096
+     "out": 4096,
+     "note": "",
+     "endpoint": ""
     },
     {
      "id": "nvidia/nemotron-3.5-bolt-e4b",
      "name": "nvidia/nemotron-3.5-bolt-e4b",
      "ctx": 128000,
-     "out": 4096
+     "out": 4096,
+     "note": "",
+     "endpoint": ""
     },
     {
      "id": "nvidia/nemotron-3.5-decision-8b",
      "name": "nvidia/nemotron-3.5-decision-8b",
      "ctx": 128000,
-     "out": 4096
+     "out": 4096,
+     "note": "",
+     "endpoint": ""
     },
     {
      "id": "nvidia/nemotron-3.5-embed-1b",
      "name": "nvidia/nemotron-3.5-embed-1b",
      "ctx": 128000,
-     "out": 4096
+     "out": 4096,
+     "note": "",
+     "endpoint": ""
     },
     {
      "id": "nvidia/nemotron-3.5-embed-8b",
      "name": "nvidia/nemotron-3.5-embed-8b",
      "ctx": 128000,
-     "out": 4096
+     "out": 4096,
+     "note": "",
+     "endpoint": ""
     },
     {
      "id": "nvidia/nemotron-3.5-lightning-30b-a3b",
      "name": "nvidia/nemotron-3.5-lightning-30b-a3b",
      "ctx": 128000,
-     "out": 4096
+     "out": 4096,
+     "note": "",
+     "endpoint": ""
     },
     {
      "id": "nvidia/nemotron-3.5-super-vl-120b-a12b",
      "name": "nvidia/nemotron-3.5-super-vl-120b-a12b",
      "ctx": 128000,
-     "out": 4096
+     "out": 4096,
+     "note": "",
+     "endpoint": ""
     },
     {
      "id": "nvidia/nv-embedqa-mistral-7b-v2",
      "name": "nvidia/nv-embedqa-mistral-7b-v2",
      "ctx": 128000,
-     "out": 4096
+     "out": 4096,
+     "note": "",
+     "endpoint": ""
     },
     {
      "id": "nvidia/nvclip",
      "name": "nvidia/nvclip",
      "ctx": 128000,
-     "out": 4096
+     "out": 4096,
+     "note": "",
+     "endpoint": ""
     },
     {
      "id": "nvidia/riva-translate-4b-instruct-v2",
      "name": "nvidia/riva-translate-4b-instruct-v2",
      "ctx": 128000,
-     "out": 4096
+     "out": 4096,
+     "note": "",
+     "endpoint": ""
     },
     {
      "id": "perplexity-ai/pplx-decider-v1.3",
      "name": "perplexity-ai/pplx-decider-v1.3",
      "ctx": 128000,
-     "out": 4096
+     "out": 4096,
+     "note": "",
+     "endpoint": ""
     },
     {
      "id": "poolside/laguna-xs-2.1",
      "name": "poolside/laguna-xs-2.1",
      "ctx": 128000,
-     "out": 4096
+     "out": 4096,
+     "note": "",
+     "endpoint": ""
     },
     {
      "id": "qwen/qwen4-35b-a3b",
      "name": "qwen/qwen4-35b-a3b",
      "ctx": 1048576,
-     "out": 4096
+     "out": 4096,
+     "note": "",
+     "endpoint": ""
     },
     {
      "id": "snowflake/arctic-embed-l",
      "name": "snowflake/arctic-embed-l",
      "ctx": 128000,
-     "out": 4096
+     "out": 4096,
+     "note": "",
+     "endpoint": ""
     },
     {
      "id": "stepfun-ai/step-5-preview",
      "name": "stepfun-ai/step-5-preview",
      "ctx": 128000,
-     "out": 4096
+     "out": 4096,
+     "note": "",
+     "endpoint": ""
     },
     {
      "id": "thinkingmachines/inkling-2-mini",
      "name": "thinkingmachines/inkling-2-mini",
      "ctx": 128000,
-     "out": 4096
+     "out": 4096,
+     "note": "",
+     "endpoint": ""
     },
     {
      "id": "thinkingmachines/inkling-2-small",
      "name": "thinkingmachines/inkling-2-small",
      "ctx": 128000,
-     "out": 4096
+     "out": 4096,
+     "note": "",
+     "endpoint": ""
     },
     {
      "id": "z-ai/glm-5.3-flash",
      "name": "z-ai/glm-5.3-flash",
      "ctx": 128000,
-     "out": 4096
+     "out": 4096,
+     "note": "",
+     "endpoint": ""
     }
    ]
   },
@@ -1156,18 +1253,25 @@ window.NOOL_DATA = {
    "api": "Responses API",
    "base_url": "https://api.xingchiapi.com/v1",
    "default_model": "gpt-6.3-astra",
+   "notes": [],
+   "rate_limit": "",
+   "key_prefix": "",
    "models": [
     {
      "id": "gpt-6.3-astra",
      "name": "gpt-6.3-astra",
      "ctx": 128000,
-     "out": 4096
+     "out": 4096,
+     "note": "",
+     "endpoint": ""
     },
     {
      "id": "gpt-6.1-sol",
      "name": "GPT-6.1 Sol",
      "ctx": 128000,
-     "out": 4096
+     "out": 4096,
+     "note": "",
+     "endpoint": ""
     }
    ]
   },
@@ -1178,54 +1282,107 @@ window.NOOL_DATA = {
    "api": "Chat Completions",
    "base_url": "https://coarena.ai/api/v1",
    "default_model": "gpt-6-2-sol",
+   "notes": [],
+   "rate_limit": "",
+   "key_prefix": "",
    "models": [
     {
      "id": "gpt-6-2-sol",
      "name": "gpt-6-2-sol",
      "ctx": 1050000,
-     "out": 128000
+     "out": 128000,
+     "note": "",
+     "endpoint": ""
     },
     {
      "id": "gpt-6-3-astra",
      "name": "gpt-6-3-astra",
      "ctx": 128000,
-     "out": 16384
+     "out": 16384,
+     "note": "",
+     "endpoint": ""
     },
     {
      "id": "deepseek-v4-1-flash-1017",
      "name": "deepseek-v4-1-flash-1017",
      "ctx": 1000000,
-     "out": 128000
+     "out": 128000,
+     "note": "",
+     "endpoint": ""
     },
     {
      "id": "gpt-6-1-sol",
      "name": "gpt-6-1-sol",
      "ctx": 1050000,
-     "out": 128000
+     "out": 128000,
+     "note": "",
+     "endpoint": ""
     },
     {
      "id": "gpt-6-astra",
      "name": "gpt-6-astra",
      "ctx": 1050000,
-     "out": 128000
+     "out": 128000,
+     "note": "",
+     "endpoint": ""
     },
     {
      "id": "gpt-6-luna",
      "name": "gpt-6-luna",
      "ctx": 1050000,
-     "out": 128000
+     "out": 128000,
+     "note": "",
+     "endpoint": ""
     },
     {
      "id": "gpt-6-1-terra",
      "name": "gpt-6-1-terra",
      "ctx": 1050000,
-     "out": 128000
+     "out": 128000,
+     "note": "",
+     "endpoint": ""
     },
     {
      "id": "gpt-6-2-astra",
      "name": "gpt-6-2-astra",
      "ctx": 1050000,
-     "out": 128000
+     "out": 128000,
+     "note": "",
+     "endpoint": ""
+    }
+   ]
+  },
+  {
+   "id": "100milionseek",
+   "name": "100milionseek",
+   "protocol": "openai",
+   "api": "Chat Completions",
+   "base_url": "https://100milionseek.top/v1",
+   "default_model": "deepseek-v4.1-flash-free",
+   "notes": [
+    "One-time 100M-token allowance, no refill.",
+    "5 requests per minute, 5 concurrent requests.",
+    "Request bodies must stay under 2 MB.",
+    "Chat completions answer 403 link_required until a GitHub or Telegram account at least 30 days old is linked on their dashboard."
+   ],
+   "rate_limit": "5 requests per minute, 5 concurrent",
+   "key_prefix": "hms-",
+   "models": [
+    {
+     "id": "deepseek-v4.1-flash-free",
+     "name": "DeepSeek V4.1 Flash",
+     "ctx": 198000,
+     "out": 65536,
+     "note": "",
+     "endpoint": ""
+    },
+    {
+     "id": "jev-1.13-free",
+     "name": "JEV 1.13",
+     "ctx": null,
+     "out": null,
+     "note": "served on POST /v1/systemone, not /v1/chat/completions",
+     "endpoint": "https://100milionseek.top/v1/systemone"
     }
    ]
   }
@@ -1234,8 +1391,8 @@ window.NOOL_DATA = {
   "personas": 67,
   "builtin": 16,
   "custom": 51,
-  "providers": 5,
-  "models": 54,
+  "providers": 6,
+  "models": 56,
   "tools": 8
  }
 };
