@@ -39,7 +39,7 @@
 <main id="main">
 <div class="wrap docs-layout"><aside class="docs-side">
   <button class="side-toggle" type="button" aria-expanded="false">Docs menu</button>
-  <nav class="docs-menu"><a href="index.html" class="is-on">Getting started</a><a href="install.html">Install</a><a href="providers.html">Providers and keys</a><a href="personas.html">Personas</a><a href="tools.html">Tools</a><a href="sessions.html">Sessions</a><a href="commands.html">Commands</a><a href="config.html">Config files</a><a href="reference.html">Reference</a><a href="troubleshooting.html">Troubleshooting</a><a href="faq.html">FAQ</a></nav>
+  <nav class="docs-menu"><a href="index.html" class="is-on">Getting started</a><a href="install.html">Install</a><a href="providers.html">Providers and keys</a><a href="personas.html">Personas</a><a href="tools.html">Tools</a><a href="skills.html">Skills</a><a href="sessions.html">Sessions</a><a href="commands.html">Commands</a><a href="config.html">Config files</a><a href="reference.html">Reference</a><a href="troubleshooting.html">Troubleshooting</a><a href="faq.html">FAQ</a></nav>
 </aside>
 <article class="prose">
 <p class="crumb"><a href="../index.html">Home</a> / <a href="index.html">Docs</a> / Getting started</p>
@@ -101,6 +101,9 @@ Done. slugify() is in utils.py, three tests pass.
   <li>The session is saved to <code>~/.nool/sessions/</code> after every step, so a crash or Ctrl+C costs you nothing.</li>
 </ol>
 
+<h2>More than one model</h2>
+<p>Switching is instant and belongs to the session, not the install: <code>/models</code> lists every model on every provider, <code>/model Jarvis/gpt-6.1-sol</code> switches in one step, and each turn is tagged with the model that answered it. <code>/second</code> names a model for a second opinion and <code>/ask2</code> gets one without leaving the session. <code>/default</code> saves the current choice for new sessions.</p>
+
 <h2>Where everything lives</h2>
 <div class="table-wrap"><table>
 <thead><tr><th>Path</th><th>What it holds</th></tr></thead>
@@ -117,6 +120,7 @@ Done. slugify() is in utils.py, three tests pass.
   <li><a href="providers.html">Providers and keys</a> — the two wire formats and why the key is per provider id.</li>
   <li><a href="personas.html">Personas</a> — the library you already have, and how to change one.</li>
   <li><a href="tools.html">Tools</a> — what the agent can actually do to your files.</li>
+  <li><a href="skills.html">Skills</a> — fourteen procedures, and where each came from.</li>
   <li><a href="commands.html">Commands</a> — every slash command and flag.</li>
 </ul>
 
