@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Getting started · nool docs</title>
+<meta name="description" content="nool documentation: getting started">
+<meta name="theme-color" content="#0b0d10">
+<meta property="og:title" content="Getting started · nool docs">
+<meta property="og:description" content="nool documentation: getting started">
+<meta property="og:type" content="website">
+<link rel="icon" href="../favicon.svg">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="a11y.skip">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="../index.html" aria-label="nool home">
+      <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><rect x="1.4" y="1.4" width="29.2" height="29.2" rx="8" stroke="currentColor" stroke-width="1.5" fill="none" opacity=".4"/><path d="M10 11l5 4.6-5 4.6" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 20.4h5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <span>nool</span><span class="ver">0.1</span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="../index.html#features">Features</a>
+      <a href="../index.html#install">Install</a>
+      <a href="../docs/index.html" class="is-on">Docs</a>
+      <a href="../index.html#personas">Personas</a>
+      <a href="../index.html#providers">Providers</a>
+    </nav>
+    <div class="head-actions">
+      
+      <a class="btn btn-sm" href="../index.html#install">Get nool</a>
+      <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="wrap docs-layout"><aside class="docs-side">
+  <button class="side-toggle" type="button" aria-expanded="false">Docs menu</button>
+  <nav class="docs-menu"><a href="index.html" class="is-on">Getting started</a><a href="install.html">Install</a><a href="providers.html">Providers and keys</a><a href="personas.html">Personas</a><a href="tools.html">Tools</a><a href="sessions.html">Sessions</a><a href="commands.html">Commands</a><a href="config.html">Config files</a><a href="reference.html">Reference</a><a href="troubleshooting.html">Troubleshooting</a><a href="faq.html">FAQ</a></nav>
+</aside>
+<article class="prose">
+<p class="crumb"><a href="../index.html">Home</a> / <a href="index.html">Docs</a> / Getting started</p>
+<h1>Getting started</h1>
+<p class="lede-inline">nool is a coding agent that runs in your terminal. You type what you want; it reads your files, edits them, runs commands, looks at the output and keeps going until the work is done. It is one Python file with no dependencies, it speaks to any OpenAI-compatible provider you already pay for, and it never stops to ask permission.</p>
+
+<h2>What you need</h2>
+<ul>
+  <li>Python 3.8 or newer (<code>python3 --version</code>).</li>
+  <li>An API key for one of your providers: CoArena, Jarvis, NVIDIA NIM, XingChi or مجانا. Anything that speaks OpenAI Chat Completions or the Responses API works too.</li>
+  <li>A project directory you are happy to let an agent change. It runs with your permissions and there is no sandbox.</li>
+</ul>
+
+<h2>Install in three commands</h2>
+<p>Windows, in PowerShell inside the unzipped folder:</p>
+<pre><code>powershell -ExecutionPolicy Bypass -File install.ps1
+nool key set CoArena
+nool</code></pre>
+<p>macOS or Linux:</p>
+<pre><code>bash install.sh
+nool key set CoArena
+nool</code></pre>
+<p>Full detail, including PATH problems and running straight from the folder: <a href="install.html">Install</a>.</p>
+
+<h2>Your first session</h2>
+<p>Change into a project and start nool with no arguments. It prints what it is connected to and where it is working:</p>
+<pre><code>nool 0.1.0  ·  terminal coding agent
+  provider CoArena  (chat) key set
+  model    deepseek-v4-1-flash-1017
+  persona  👨‍💻 Senior Developer builtin-developer-en
+  cwd      ~/projects/notes
+
+› </code></pre>
+<p>Ask for something concrete. It plans, calls tools and shows you every call:</p>
+<pre><code>› add a slugify() helper to utils.py, cover it with tests, run them
+
+◆ ls  .
+  6 entries
+◆ read  utils.py
+  12 lines
+◆ edit  utils.py
+  edited utils.py (+11/-0)
+◆ write  tests/test_utils.py
+  created tests/test_utils.py (+18 lines)
+◆ bash  python3 -m unittest discover -s tests -v
+  Ran 3 tests in 0.004s
+  OK
+  exit 0
+
+Done. slugify() is in utils.py, three tests pass.
+· 14.7k in · 1.4k out · 6.2s</code></pre>
+<p>Every <code>◆</code> line is a real tool call with real output. Nothing in that transcript is invented by the model; if a command fails, the failure is what it sees next.</p>
+
+<h2>What happens on a turn</h2>
+<ol>
+  <li>Your message is appended to the session and sent to the provider together with the persona's system prompt, the agent rules, the environment block and the eight tool definitions.</li>
+  <li>The model streams text and, usually, asks for tools. nool runs each call and appends the result.</li>
+  <li>It calls the model again with those results. This repeats until the model answers without asking for a tool, or 80 steps pass.</li>
+  <li>The session is saved to <code>~/.nool/sessions/</code> after every step, so a crash or Ctrl+C costs you nothing.</li>
+</ol>
+
+<h2>Where everything lives</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Path</th><th>What it holds</th></tr></thead>
+<tbody>
+<tr><td><code>~/.nool/config.json</code></td><td>selected provider, model, persona, temperature, shell, timeouts</td></tr>
+<tr><td><code>~/.nool/keys.json</code></td><td>one API key per provider id, owner-only permissions</td></tr>
+<tr><td><code>~/.nool/sessions/</code></td><td>one JSON file per session</td></tr>
+<tr><td><code>data/personas.json</code></td><td>67 personas with their system prompts</td></tr>
+<tr><td><code>data/providers.json</code></td><td>5 providers, 54 models, protocol per provider</td></tr>
+</tbody></table></div>
+
+<h2>Next</h2>
+<ul>
+  <li><a href="providers.html">Providers and keys</a> — the two wire formats and why the key is per provider id.</li>
+  <li><a href="personas.html">Personas</a> — the library you already have, and how to change one.</li>
+  <li><a href="tools.html">Tools</a> — what the agent can actually do to your files.</li>
+  <li><a href="commands.html">Commands</a> — every slash command and flag.</li>
+</ul>
+
+<nav class="pager"><a class="pg-next" href="install.html"><span>Next</span><b>Install</b></a></nav>
+</article>
+</div></main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <div class="foot-brand">
+      <svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><rect x="1.4" y="1.4" width="29.2" height="29.2" rx="8" stroke="currentColor" stroke-width="1.5" fill="none" opacity=".4"/><path d="M10 11l5 4.6-5 4.6" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 20.4h5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <span>nool <span class="ver">0.1.0</span></span>
+    </div>
+    <p data-i18n="foot.note">One file, your providers, your personas. Built for the terminal.</p>
+    <p class="foot-links"><a href="../docs/index.html">Docs</a> · <a href="../docs/reference.html">Reference</a> · <a href="../docs/troubleshooting.html">Troubleshooting</a></p>
+  </div>
+</footer>
+<script src="../data.js"></script>
+<script src="../runs.js"></script>
+<script src="../app.js"></script>
+</body>
+</html>
