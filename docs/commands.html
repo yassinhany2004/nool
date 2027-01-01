@@ -39,7 +39,7 @@
 <main id="main">
 <div class="wrap docs-layout"><aside class="docs-side">
   <button class="side-toggle" type="button" aria-expanded="false">Docs menu</button>
-  <nav class="docs-menu"><a href="index.html">Getting started</a><a href="install.html">Install</a><a href="providers.html">Providers and keys</a><a href="personas.html">Personas</a><a href="tools.html">Tools</a><a href="sessions.html">Sessions</a><a href="commands.html" class="is-on">Commands</a><a href="config.html">Config files</a><a href="reference.html">Reference</a><a href="troubleshooting.html">Troubleshooting</a><a href="faq.html">FAQ</a></nav>
+  <nav class="docs-menu"><a href="index.html">Getting started</a><a href="install.html">Install</a><a href="providers.html">Providers and keys</a><a href="personas.html">Personas</a><a href="tools.html">Tools</a><a href="skills.html">Skills</a><a href="sessions.html">Sessions</a><a href="commands.html" class="is-on">Commands</a><a href="config.html">Config files</a><a href="reference.html">Reference</a><a href="troubleshooting.html">Troubleshooting</a><a href="faq.html">FAQ</a></nav>
 </aside>
 <article class="prose">
 <p class="crumb"><a href="../index.html">Home</a> / <a href="index.html">Docs</a> / Commands</p>
@@ -57,6 +57,12 @@
 <tr><td><code>/provider Jarvis</code></td><td>select by number or name, and reset the model to its default</td></tr>
 <tr><td><code>/model</code></td><td>list the current provider's models with context and output sizes</td></tr>
 <tr><td><code>/model gpt-6-2-sol</code></td><td>set a model, including ids that are not in the list</td></tr>
+<tr><td><code>/models</code></td><td>every model on every provider in one numbered list</td></tr>
+<tr><td><code>/model Jarvis/gpt-6.1-sol</code></td><td>switch provider and model in one step</td></tr>
+<tr><td><code>/second CoArena/gpt-6-1-sol</code></td><td>set the second-opinion model (<code>/second</code> shows it, <code>/second off</code> clears it)</td></tr>
+<tr><td><code>/ask2 [question]</code></td><td>one read-only turn on the second model, recorded in the same session</td></tr>
+<tr><td><code>/skills</code> · <code>/skill review</code></td><td>list skills, or load one and run it</td></tr>
+<tr><td><code>/default</code></td><td>save this session's provider, model and persona as the default for new sessions</td></tr>
 <tr><td><code>/temp 0.3</code> · <code>/temp auto</code></td><td>fix the temperature, or follow the persona again</td></tr>
 <tr><td><code>/keys</code> · <code>/key CoArena</code></td><td>key status, or store one (hidden input)</td></tr>
 <tr><td><code>/new</code></td><td>start a fresh session in the same directory</td></tr>
@@ -82,6 +88,8 @@
 <tr><td><code>nool --persona &lt;id&gt;</code></td><td>override the saved persona</td></tr>
 <tr><td><code>nool --cwd &lt;dir&gt;</code></td><td>run against another directory</td></tr>
 <tr><td><code>nool --temp 0.2</code></td><td>override the temperature</td></tr>
+<tr><td><code>nool --second &lt;provider/model&gt;</code></td><td>set the second-opinion model for the session</td></tr>
+<tr><td><code>nool --skill review -p "..."</code></td><td>run a one-shot with a skill loaded</td></tr>
 <tr><td><code>nool --no-color</code></td><td>plain output; <code>NO_COLOR=1</code> does the same</td></tr>
 <tr><td><code>nool --version</code></td><td>print the version</td></tr>
 </tbody></table></div>
@@ -91,12 +99,15 @@
 <div class="table-wrap"><table>
 <thead><tr><th>Command</th><th>What it does</th></tr></thead>
 <tbody>
-<tr><td><code>nool key set &lt;provider&gt;</code></td><td>store a key (hidden input)</td></tr>
+<tr><td><code>nool setup</code></td><td>one pass over every provider: keys in, default provider and model chosen</td></tr>
+<tr><td><code>nool setup --keys &lt;file|-&gt;</code></td><td>same without prompts, from a JSON file or stdin</td></tr>
+<tr><td><code>nool key set &lt;provider&gt;</code></td><td>store one key (hidden input)</td></tr>
 <tr><td><code>nool key list</code></td><td>which providers have keys, masked</td></tr>
 <tr><td><code>nool key clear &lt;provider&gt;</code></td><td>remove one</td></tr>
 <tr><td><code>nool providers</code></td><td>every provider, its protocol, base URL and models</td></tr>
 <tr><td><code>nool personas</code></td><td>every persona with id, language and temperature</td></tr>
 <tr><td><code>nool sessions</code></td><td>saved sessions</td></tr>
+<tr><td><code>nool skills</code></td><td>every skill with its source and path</td></tr>
 <tr><td><code>nool doctor</code></td><td>paths, data files, shell, python command, key status</td></tr>
 <tr><td><code>nool doctor --ping &lt;provider&gt;</code></td><td>call <code>/models</code> with your key and report the result</td></tr>
 </tbody></table></div>
