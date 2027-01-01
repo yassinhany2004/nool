@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Reference · nool docs</title>
+<meta name="description" content="nool documentation: reference">
+<meta name="theme-color" content="#0b0d10">
+<meta property="og:title" content="Reference · nool docs">
+<meta property="og:description" content="nool documentation: reference">
+<meta property="og:type" content="website">
+<link rel="icon" href="../favicon.svg">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="a11y.skip">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="../index.html" aria-label="nool home">
+      <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><rect x="1.4" y="1.4" width="29.2" height="29.2" rx="8" stroke="currentColor" stroke-width="1.5" fill="none" opacity=".4"/><path d="M10 11l5 4.6-5 4.6" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 20.4h5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <span>nool</span><span class="ver">0.1</span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="../index.html#features">Features</a>
+      <a href="../index.html#install">Install</a>
+      <a href="../docs/index.html" class="is-on">Docs</a>
+      <a href="../index.html#personas">Personas</a>
+      <a href="../index.html#providers">Providers</a>
+    </nav>
+    <div class="head-actions">
+      
+      <a class="btn btn-sm" href="../index.html#install">Get nool</a>
+      <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="wrap docs-layout"><aside class="docs-side">
+  <button class="side-toggle" type="button" aria-expanded="false">Docs menu</button>
+  <nav class="docs-menu"><a href="index.html">Getting started</a><a href="install.html">Install</a><a href="providers.html">Providers and keys</a><a href="personas.html">Personas</a><a href="tools.html">Tools</a><a href="sessions.html">Sessions</a><a href="commands.html">Commands</a><a href="config.html">Config files</a><a href="reference.html" class="is-on">Reference</a><a href="troubleshooting.html">Troubleshooting</a><a href="faq.html">FAQ</a></nav>
+</aside>
+<article class="prose">
+<p class="crumb"><a href="../index.html">Home</a> / <a href="index.html">Docs</a> / Reference</p>
+<h1>Reference</h1>
+<p>Generated from the tool's own data files at build time, so what is on this page is what the agent loads: <strong>67 personas</strong> (16 built-in, 51 yours), <strong>5 providers</strong>, <strong>54 models</strong>, eight tools.</p>
+
+<h2>Personas</h2>
+<p>The id is what <code>/persona</code> and <code>--persona</code> take. Temperature is the persona's default; <code>/temp</code> overrides it for the session.</p>
+<div class="table-wrap"><table><thead><tr><th>id</th><th>name</th><th>language</th><th>temp</th><th>origin</th></tr></thead><tbody><tr><td><code>builtin-reverse-engineer-en</code></td><td>🛠️ App Reverse Engineer</td><td>en</td><td>0.2</td><td>built-in</td></tr><tr><td><code>builtin-reviewer-en</code></td><td>🔍 Code Reviewer</td><td>en</td><td>0.2</td><td>built-in</td></tr><tr><td><code>builtin-analyst-en</code></td><td>📊 Data Analyst</td><td>en</td><td>0.3</td><td>built-in</td></tr><tr><td><code>builtin-general-en</code></td><td>🤖 General Assistant</td><td>en</td><td>0.7</td><td>built-in</td></tr><tr><td><code>builtin-developer-en</code></td><td>👨‍💻 Senior Developer</td><td>en</td><td>0.3</td><td>built-in</td></tr><tr><td><code>builtin-teacher-en</code></td><td>👩‍🏫 Teacher</td><td>en</td><td>0.6</td><td>built-in</td></tr><tr><td><code>builtin-writer-en</code></td><td>✍️ Writer</td><td>en</td><td>0.8</td><td>built-in</td></tr><tr><td><code>builtin-zeus-en</code></td><td>⚡ Zeus</td><td>en</td><td>0.8</td><td>built-in</td></tr><tr><td><code>builtin-zeus-ar</code></td><td>⚡ الإله زيوس</td><td>ar</td><td>0.85</td><td>built-in</td></tr><tr><td><code>builtin-writer-ar</code></td><td>✍️ الكاتب</td><td>ar</td><td>0.8</td><td>built-in</td></tr><tr><td><code>builtin-general-ar</code></td><td>🤖 المساعد العام</td><td>ar</td><td>0.7</td><td>built-in</td></tr><tr><td><code>builtin-teacher-ar</code></td><td>👩‍🏫 المعلّم</td><td>ar</td><td>0.6</td><td>built-in</td></tr><tr><td><code>builtin-analyst-ar</code></td><td>📊 محلل البيانات</td><td>ar</td><td>0.3</td><td>built-in</td></tr><tr><td><code>builtin-reviewer-ar</code></td><td>🔍 مراجع الكود</td><td>ar</td><td>0.2</td><td>built-in</td></tr><tr><td><code>builtin-developer-ar</code></td><td>👨‍💻 مطوّر أول</td><td>ar</td><td>0.3</td><td>built-in</td></tr><tr><td><code>builtin-reverse-engineer-ar</code></td><td>🛠️ مهندس الهندسة العكسية للتطبيقات</td><td>ar</td><td>0.2</td><td>built-in</td></tr><tr><td><code>per_ebe342ca25c74e3e</code></td><td>🤖 6.1 Terra</td><td>auto</td><td>0.7</td><td>mine</td></tr><tr><td><code>per_c26cf06bdaa34340</code></td><td>🤖 Beam</td><td>auto</td><td>0.7</td><td>mine</td></tr><tr><td><code>per_f296b44d02ab42a7</code></td><td>🤖 BigPickle OpenCode</td><td>auto</td><td>0.7</td><td>mine</td></tr><tr><td><code>per_cbbb509dff394db9</code></td><td>🤖 ChatGPT 6.2 Sol</td><td>auto</td><td>0.7</td><td>mine</td></tr><tr><td><code>per_b3d999da403a4720</code></td><td>🤖 ChatGPT Free Tier</td><td>auto</td><td>0.7</td><td>mine</td></tr><tr><td><code>per_f6834dc82ba64a84</code></td><td>🤖 DeepSeek 4.1</td><td>auto</td><td>0.7</td><td>mine</td></tr><tr><td><code>per_48d1930f60f4450f</code></td><td>🤖 DeepSeek v3</td><td>auto</td><td>0.7</td><td>mine</td></tr><tr><td><code>per_b7823214208d4628</code></td><td>🤖 DeepSeek v4</td><td>auto</td><td>0.7</td><td>mine</td></tr><tr><td><code>per_85ac18d359b640f6</code></td><td>🤖 Gemini 3.1 Pro</td><td>auto</td><td>0.7</td><td>mine</td></tr><tr><td><code>per_3e4bb068d48e4b1f</code></td><td>🤖 Gemini 4 Argon</td><td>auto</td><td>0.7</td><td>mine</td></tr><tr><td><code>per_07c6adae9e294979</code></td><td>🤖 Gemini Chat</td><td>auto</td><td>0.7</td><td>mine</td></tr><tr><td><code>per_a73c8b35bde74ff0</code></td><td>🤖 Gemma 4</td><td>auto</td><td>0.7</td><td>mine</td></tr><tr><td><code>per_5b50438506c74223</code></td><td>🤖 GLM 5.2</td><td>auto</td><td>0.7</td><td>mine</td></tr><tr><td><code>per_1fde8dbb1c92472b</code></td><td>🤖 GLM 5.3 Flash</td><td>auto</td><td>0.7</td><td>mine</td></tr><tr><td><code>per_5eace5c5dbd44fd5</code></td><td>🤖 GLM 5.3 OpenCode</td><td>auto</td><td>0.7</td><td>mine</td></tr><tr><td><code>per_1f7d54377b01493f</code></td><td>🤖 GLM ZCode 5.2</td><td>auto</td><td>0.7</td><td>mine</td></tr><tr><td><code>per_c7122c3419dd43bd</code></td><td>🤖 GLM ZCode 5.3</td><td>auto</td><td>0.7</td><td>mine</td></tr><tr><td><code>per_83bc2f8de3704536</code></td><td>🤖 GLM ZCode 5.3 AGENTS</td><td>auto</td><td>0.7</td><td>mine</td></tr><tr><td><code>per_dc0cff7461414930</code></td><td>🤖 GPT New</td><td>auto</td><td>0.7</td><td>mine</td></tr><tr><td><code>per_73fbde03e4a94440</code></td><td>🤖 GPT-6 Sol</td><td>auto</td><td>0.7</td><td>mine</td></tr><tr><td><code>per_11da31044abc40d4</code></td><td>🤖 GPT-6.1 Sol</td><td>auto</td><td>0.7</td><td>mine</td></tr><tr><td><code>per_6568a81a6ae84fbc</code></td><td>🤖 GPT-OSS 20B</td><td>auto</td><td>0.7</td><td>mine</td></tr><tr><td><code>per_6090dc1f927e4f72</code></td><td>🤖 Grok 4.7</td><td>auto</td><td>0.7</td><td>mine</td></tr><tr><td><code>per_cab4d2d686ff4779</code></td><td>🤖 Grok Build</td><td>auto</td><td>0.7</td><td>mine</td></tr><tr><td><code>per_4a515501ec7941ec</code></td><td>🤖 Grok Fast</td><td>auto</td><td>0.7</td><td>mine</td></tr><tr><td><code>per_2fabb5e4437c4b03</code></td><td>🤖 Grok Fast v2</td><td>auto</td><td>0.7</td><td>mine</td></tr><tr><td><code>per_549feb86b73348ca</code></td><td>🤖 HY4 AGENTS</td><td>auto</td><td>0.7</td><td>mine</td></tr><tr><td><code>per_4c0f62499a72450d</code></td><td>🤖 Kimi K2</td><td>auto</td><td>0.7</td><td>mine</td></tr><tr><td><code>per_1083a882e91140dd</code></td><td>🤖 Kimi K3 AGENTS</td><td>auto</td><td>0.7</td><td>mine</td></tr><tr><td><code>per_6cab7c3345e54f83</code></td><td>🤖 Kimi K3.1</td><td>auto</td><td>0.7</td><td>mine</td></tr><tr><td><code>per_94b3e3205ee1479d</code></td><td>🤖 Kimi Standard</td><td>auto</td><td>0.7</td><td>mine</td></tr><tr><td><code>per_7eba928afd9f4f84</code></td><td>🤖 LongCat AGENTS</td><td>auto</td><td>0.7</td><td>mine</td></tr><tr><td><code>per_b9d0ff905ba74692</code></td><td>🤖 MiMo 2.6 AGENTS</td><td>auto</td><td>0.7</td><td>mine</td></tr><tr><td><code>per_bbd9786bbcf848c6</code></td><td>🤖 Mistral Large 4</td><td>auto</td><td>0.7</td><td>mine</td></tr><tr><td><code>per_13b3d679d47f4b2f</code></td><td>🤖 Mistral Small 4 (duck.ai)</td><td>auto</td><td>0.7</td><td>mine</td></tr><tr><td><code>per_6d2d324574604c67</code></td><td>🤖 Muse AI AGENTS</td><td>auto</td><td>0.7</td><td>mine</td></tr><tr><td><code>per_87e73bf10ec642e2</code></td><td>🤖 Muse Spark 1.3</td><td>auto</td><td>0.7</td><td>mine</td></tr><tr><td><code>per_da3c405ab6e647dd</code></td><td>🤖 Muse Spark 1.3 v2</td><td>auto</td><td>0.7</td><td>mine</td></tr><tr><td><code>per_02a575dcacf248da</code></td><td>🤖 Muse Wonder</td><td>auto</td><td>0.7</td><td>mine</td></tr><tr><td><code>per_7f69463baa7044b6</code></td><td>🤖 Nemotron 3 Ultra</td><td>auto</td><td>0.7</td><td>mine</td></tr><tr><td><code>per_0c5317e8ebed4070</code></td><td>🤖 Opus v1</td><td>auto</td><td>0.7</td><td>mine</td></tr><tr><td><code>per_d032ccaed1b94dd6</code></td><td>🤖 Opus v2</td><td>auto</td><td>0.7</td><td>mine</td></tr><tr><td><code>per_6427ab56062c45d2</code></td><td>🤖 Qwen 3.7</td><td>auto</td><td>0.7</td><td>mine</td></tr><tr><td><code>per_c55fbe3b35034319</code></td><td>🤖 Qwen 3.8</td><td>auto</td><td>0.7</td><td>mine</td></tr><tr><td><code>per_f26a97e5a3d44611</code></td><td>🤖 Sonnet v1</td><td>auto</td><td>0.7</td><td>mine</td></tr><tr><td><code>per_bbf263f18dd24caf</code></td><td>🤖 Sonnet v2</td><td>auto</td><td>0.7</td><td>mine</td></tr><tr><td><code>per_46188eac74cd4e0b</code></td><td>🤖 SpaceBunny AGENTS</td><td>auto</td><td>0.7</td><td>mine</td></tr><tr><td><code>per_04379b05a9f44d6b</code></td><td>🤖 Step 5 Preview</td><td>auto</td><td>0.7</td><td>mine</td></tr><tr><td><code>per_445e77ef53e74828</code></td><td>🤖 Unified</td><td>auto</td><td>0.7</td><td>mine</td></tr><tr><td><code>per_ec23e2f4f287402e</code></td><td>🤖 مخترق</td><td>auto</td><td>2</td><td>mine</td></tr><tr><td><code>per_e3e60bdd5c0845dc</code></td><td>🤖 مخترق1</td><td>auto</td><td>0.7</td><td>mine</td></tr></tbody></table></div>
+
+<h2>Providers and models</h2>
+<p>CoArena and مجانا share a base URL with different keys; Jarvis and XingChi use the Responses API. Context and output sizes come from the export.</p>
+<div class="table-wrap"><table><thead><tr><th>provider</th><th>model id</th><th>name</th><th>context</th><th>max output</th></tr></thead><tbody><tr><td>CoArena</td><td><code>deepseek-v4-1-flash-1017</code></td><td>deepseek-v4-1-flash-1017</td><td>1,000,000</td><td>128,000</td></tr><tr><td>CoArena</td><td><code>gpt-6-1-sol</code></td><td>gpt-6-1-sol</td><td>1,050,000</td><td>128,000</td></tr><tr><td>CoArena</td><td><code>gpt-6-1-terra</code></td><td>gpt-6-1-terra</td><td>1,050,000</td><td>128,000</td></tr><tr><td>CoArena</td><td><code>gpt-6-2-astra</code></td><td>gpt-6-2-astra</td><td>1,050,000</td><td>128,000</td></tr><tr><td>CoArena</td><td><code>gpt-6-2-sol</code></td><td>gpt-6-2-sol</td><td>1,050,000</td><td>128,000</td></tr><tr><td>CoArena</td><td><code>gpt-6-3-astra</code></td><td>gpt-6-3-astra</td><td>128,000</td><td>16,384</td></tr><tr><td>CoArena</td><td><code>gpt-6-astra</code></td><td>gpt-6-astra</td><td>1,050,000</td><td>128,000</td></tr><tr><td>CoArena</td><td><code>gpt-6-luna</code></td><td>gpt-6-luna</td><td>1,050,000</td><td>128,000</td></tr><tr><td>Jarvis</td><td><code>gpt-6.1-sol</code></td><td>GPT-6.1 Sol (main balance)</td><td>128,000</td><td>4,096</td></tr><tr><td>Jarvis</td><td><code>gpt-6-astra</code></td><td>GPT-6 Astra (daily allowance)</td><td>128,000</td><td>4,096</td></tr><tr><td>Jarvis</td><td><code>gpt-6.3-astra</code></td><td>GPT-6.3 Astra (daily allowance)</td><td>128,000</td><td>4,096</td></tr><tr><td>NVIDIA NIM</td><td><code>bigcode/starcoder2-15b</code></td><td>bigcode/starcoder2-15b</td><td>128,000</td><td>4,096</td></tr><tr><td>NVIDIA NIM</td><td><code>fastino/gliner2-pii</code></td><td>fastino/gliner2-pii</td><td>128,000</td><td>4,096</td></tr><tr><td>NVIDIA NIM</td><td><code>google/gemma-3-12b-it</code></td><td>google/gemma-3-12b-it</td><td>128,000</td><td>4,096</td></tr><tr><td>NVIDIA NIM</td><td><code>google/gemma-3-4b-it</code></td><td>google/gemma-3-4b-it</td><td>128,000</td><td>4,096</td></tr><tr><td>NVIDIA NIM</td><td><code>minimaxai/minimax-m3.1-flash</code></td><td>minimaxai/minimax-m3.1-flash</td><td>128,000</td><td>4,096</td></tr><tr><td>NVIDIA NIM</td><td><code>moonshotai/kimi-k3.1-pro</code></td><td>moonshotai/kimi-k3.1-pro</td><td>1,048,576</td><td>4,096</td></tr><tr><td>NVIDIA NIM</td><td><code>nvidia/ai-synthetic-video-detector</code></td><td>nvidia/ai-synthetic-video-detector</td><td>128,000</td><td>4,096</td></tr><tr><td>NVIDIA NIM</td><td><code>nvidia/cosmos-reason2-8b</code></td><td>nvidia/cosmos-reason2-8b</td><td>128,000</td><td>4,096</td></tr><tr><td>NVIDIA NIM</td><td><code>nvidia/embed-qa-4</code></td><td>nvidia/embed-qa-4</td><td>128,000</td><td>4,096</td></tr><tr><td>NVIDIA NIM</td><td><code>nvidia/ising-calibration-1.5-31b</code></td><td>nvidia/ising-calibration-1.5-31b</td><td>128,000</td><td>4,096</td></tr><tr><td>NVIDIA NIM</td><td><code>nvidia/llama-3.1-nemoguard-8b-topic-control</code></td><td>nvidia/llama-3.1-nemoguard-8b-topic-control</td><td>128,000</td><td>4,096</td></tr><tr><td>NVIDIA NIM</td><td><code>nvidia/llama-3.1-nemotron-safety-guard-8b-v3</code></td><td>nvidia/llama-3.1-nemotron-safety-guard-8b-v3</td><td>128,000</td><td>4,096</td></tr><tr><td>NVIDIA NIM</td><td><code>nvidia/llama-3.2-nemoretriever-1b-vlm-embed-v1</code></td><td>nvidia/llama-3.2-nemoretriever-1b-vlm-embed-v1</td><td>128,000</td><td>4,096</td></tr><tr><td>NVIDIA NIM</td><td><code>nvidia/llama-3.2-nv-embedqa-1b-v1</code></td><td>nvidia/llama-3.2-nv-embedqa-1b-v1</td><td>128,000</td><td>4,096</td></tr><tr><td>NVIDIA NIM</td><td><code>nvidia/nemotron-3-nano-omni-30b-a3b-reasoning</code></td><td>nvidia/nemotron-3-nano-omni-30b-a3b-reasoning</td><td>128,000</td><td>4,096</td></tr><tr><td>NVIDIA NIM</td><td><code>nvidia/nemotron-3-ultra-550b-a55b</code></td><td>nvidia/nemotron-3-ultra-550b-a55b</td><td>128,000</td><td>4,096</td></tr><tr><td>NVIDIA NIM</td><td><code>nvidia/nemotron-3.5-bolt-e4b</code></td><td>nvidia/nemotron-3.5-bolt-e4b</td><td>128,000</td><td>4,096</td></tr><tr><td>NVIDIA NIM</td><td><code>nvidia/nemotron-3.5-decision-8b</code></td><td>nvidia/nemotron-3.5-decision-8b</td><td>128,000</td><td>4,096</td></tr><tr><td>NVIDIA NIM</td><td><code>nvidia/nemotron-3.5-embed-1b</code></td><td>nvidia/nemotron-3.5-embed-1b</td><td>128,000</td><td>4,096</td></tr><tr><td>NVIDIA NIM</td><td><code>nvidia/nemotron-3.5-embed-8b</code></td><td>nvidia/nemotron-3.5-embed-8b</td><td>128,000</td><td>4,096</td></tr><tr><td>NVIDIA NIM</td><td><code>nvidia/nemotron-3.5-lightning-30b-a3b</code></td><td>nvidia/nemotron-3.5-lightning-30b-a3b</td><td>128,000</td><td>4,096</td></tr><tr><td>NVIDIA NIM</td><td><code>nvidia/nemotron-3.5-super-vl-120b-a12b</code></td><td>nvidia/nemotron-3.5-super-vl-120b-a12b</td><td>128,000</td><td>4,096</td></tr><tr><td>NVIDIA NIM</td><td><code>nvidia/nv-embedqa-mistral-7b-v2</code></td><td>nvidia/nv-embedqa-mistral-7b-v2</td><td>128,000</td><td>4,096</td></tr><tr><td>NVIDIA NIM</td><td><code>nvidia/nvclip</code></td><td>nvidia/nvclip</td><td>128,000</td><td>4,096</td></tr><tr><td>NVIDIA NIM</td><td><code>nvidia/riva-translate-4b-instruct-v2</code></td><td>nvidia/riva-translate-4b-instruct-v2</td><td>128,000</td><td>4,096</td></tr><tr><td>NVIDIA NIM</td><td><code>perplexity-ai/pplx-decider-v1.3</code></td><td>perplexity-ai/pplx-decider-v1.3</td><td>128,000</td><td>4,096</td></tr><tr><td>NVIDIA NIM</td><td><code>poolside/laguna-xs-2.1</code></td><td>poolside/laguna-xs-2.1</td><td>128,000</td><td>4,096</td></tr><tr><td>NVIDIA NIM</td><td><code>qwen/qwen4-35b-a3b</code></td><td>qwen/qwen4-35b-a3b</td><td>1,048,576</td><td>4,096</td></tr><tr><td>NVIDIA NIM</td><td><code>snowflake/arctic-embed-l</code></td><td>snowflake/arctic-embed-l</td><td>128,000</td><td>4,096</td></tr><tr><td>NVIDIA NIM</td><td><code>stepfun-ai/step-5-preview</code></td><td>stepfun-ai/step-5-preview</td><td>128,000</td><td>4,096</td></tr><tr><td>NVIDIA NIM</td><td><code>thinkingmachines/inkling-2-mini</code></td><td>thinkingmachines/inkling-2-mini</td><td>128,000</td><td>4,096</td></tr><tr><td>NVIDIA NIM</td><td><code>thinkingmachines/inkling-2-small</code></td><td>thinkingmachines/inkling-2-small</td><td>128,000</td><td>4,096</td></tr><tr><td>NVIDIA NIM</td><td><code>z-ai/glm-5.3-flash</code></td><td>z-ai/glm-5.3-flash</td><td>128,000</td><td>4,096</td></tr><tr><td>XingChi</td><td><code>gpt-6.3-astra</code></td><td>gpt-6.3-astra</td><td>128,000</td><td>4,096</td></tr><tr><td>XingChi</td><td><code>gpt-6.1-sol</code></td><td>GPT-6.1 Sol</td><td>128,000</td><td>4,096</td></tr><tr><td>مجانا</td><td><code>gpt-6-2-sol</code></td><td>gpt-6-2-sol</td><td>1,050,000</td><td>128,000</td></tr><tr><td>مجانا</td><td><code>gpt-6-3-astra</code></td><td>gpt-6-3-astra</td><td>128,000</td><td>16,384</td></tr><tr><td>مجانا</td><td><code>deepseek-v4-1-flash-1017</code></td><td>deepseek-v4-1-flash-1017</td><td>1,000,000</td><td>128,000</td></tr><tr><td>مجانا</td><td><code>gpt-6-1-sol</code></td><td>gpt-6-1-sol</td><td>1,050,000</td><td>128,000</td></tr><tr><td>مجانا</td><td><code>gpt-6-astra</code></td><td>gpt-6-astra</td><td>1,050,000</td><td>128,000</td></tr><tr><td>مجانا</td><td><code>gpt-6-luna</code></td><td>gpt-6-luna</td><td>1,050,000</td><td>128,000</td></tr><tr><td>مجانا</td><td><code>gpt-6-1-terra</code></td><td>gpt-6-1-terra</td><td>1,050,000</td><td>128,000</td></tr><tr><td>مجانا</td><td><code>gpt-6-2-astra</code></td><td>gpt-6-2-astra</td><td>1,050,000</td><td>128,000</td></tr></tbody></table></div>
+
+<h2>Tools</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Tool</th><th>Required</th><th>Optional</th><th>Limit</th></tr></thead>
+<tbody>
+<tr><td><code>read</code></td><td><code>path</code></td><td><code>offset</code>, <code>limit</code></td><td>2500 lines, 40k chars</td></tr>
+<tr><td><code>write</code></td><td><code>path</code>, <code>content</code></td><td>—</td><td>40k chars result</td></tr>
+<tr><td><code>edit</code></td><td><code>path</code>, <code>old_string</code>, <code>new_string</code></td><td><code>replace_all</code></td><td>unique match unless <code>replace_all</code></td></tr>
+<tr><td><code>ls</code></td><td>—</td><td><code>path</code>, <code>depth</code></td><td>depth 1–4, 600 entries</td></tr>
+<tr><td><code>glob</code></td><td><code>pattern</code></td><td><code>path</code></td><td>500 files</td></tr>
+<tr><td><code>grep</code></td><td><code>pattern</code></td><td><code>path</code>, <code>include</code></td><td>200 matches, 2 MB per file</td></tr>
+<tr><td><code>bash</code></td><td><code>command</code></td><td><code>timeout</code></td><td>120s default, 900s max</td></tr>
+<tr><td><code>todo</code></td><td><code>todos</code></td><td>—</td><td>40 items</td></tr>
+</tbody></table></div>
+
+<h2>Limits and defaults</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Setting</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>steps per turn</td><td>80 model requests before the loop stops</td></tr>
+<tr><td>history sent</td><td>about 900,000 characters, oldest dropped first</td></tr>
+<tr><td>request timeout</td><td>300s (<code>timeout</code> in config)</td></tr>
+<tr><td>retries</td><td>2, on 408, 409, 425, 429, 5xx and connection failures</td></tr>
+<tr><td>backoff</td><td>2s then 4s; 8s then 16s for 429</td></tr>
+<tr><td>tool result</td><td>40,000 characters, middle cut and labelled</td></tr>
+<tr><td>read</td><td>800 lines by default, 2500 maximum</td></tr>
+</tbody></table></div>
+
+<h2>Error strings you may see</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>String</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td><code>no key saved for &lt;provider&gt; yet</code></td><td>a provider with <code>has_key_on_host</code> has no stored key</td></tr>
+<tr><td><code>key rejected for &lt;provider&gt;</code></td><td>HTTP 401 or 403</td></tr>
+<tr><td><code>check the base URL (...) and the model id</code></td><td>HTTP 404</td></tr>
+<tr><td><code>the reply hit the model's output limit and was cut short</code></td><td><code>finish_reason: length</code></td></tr>
+<tr><td><code>the model returned an empty message</code></td><td>no text and no tool calls</td></tr>
+<tr><td><code>command timed out after Ns and was killed</code></td><td>the shell exceeded the tool timeout</td></tr>
+<tr><td><code>old_string not found in file</code></td><td><code>edit</code> could not match, even ignoring trailing spaces</td></tr>
+<tr><td><code>old_string matches N times</code></td><td><code>edit</code> needs more context or <code>replace_all</code></td></tr>
+</tbody></table></div>
+
+<nav class="pager"><a class="pg-prev" href="config.html"><span>Previous</span><b>Config files</b></a><a class="pg-next" href="troubleshooting.html"><span>Next</span><b>Troubleshooting</b></a></nav>
+</article>
+</div></main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <div class="foot-brand">
+      <svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><rect x="1.4" y="1.4" width="29.2" height="29.2" rx="8" stroke="currentColor" stroke-width="1.5" fill="none" opacity=".4"/><path d="M10 11l5 4.6-5 4.6" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 20.4h5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <span>nool <span class="ver">0.1.0</span></span>
+    </div>
+    <p data-i18n="foot.note">One file, your providers, your personas. Built for the terminal.</p>
+    <p class="foot-links"><a href="../docs/index.html">Docs</a> · <a href="../docs/reference.html">Reference</a> · <a href="../docs/troubleshooting.html">Troubleshooting</a></p>
+  </div>
+</footer>
+<script src="../data.js"></script>
+<script src="../runs.js"></script>
+<script src="../app.js"></script>
+</body>
+</html>
