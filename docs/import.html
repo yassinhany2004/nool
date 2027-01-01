@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Importing conversations · nool docs</title>
+<meta name="description" content="nool documentation: importing conversations">
+<meta name="theme-color" content="#0b0d10">
+<meta property="og:title" content="Importing conversations · nool docs">
+<meta property="og:description" content="nool documentation: importing conversations">
+<meta property="og:type" content="website">
+<link rel="icon" href="../favicon.svg">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="a11y.skip">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="../index.html" aria-label="nool home">
+      <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><rect x="1.4" y="1.4" width="29.2" height="29.2" rx="8" stroke="currentColor" stroke-width="1.5" fill="none" opacity=".4"/><path d="M10 11l5 4.6-5 4.6" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 20.4h5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <span>nool</span><span class="ver">0.1</span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="../index.html#features">Features</a>
+      <a href="../index.html#install">Install</a>
+      <a href="../docs/index.html" class="is-on">Docs</a>
+      <a href="../index.html#personas">Personas</a>
+      <a href="../index.html#providers">Providers</a>
+    </nav>
+    <div class="head-actions">
+      
+      <a class="btn btn-sm" href="../index.html#install">Get nool</a>
+      <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="wrap docs-layout"><aside class="docs-side">
+  <button class="side-toggle" type="button" aria-expanded="false">Docs menu</button>
+  <nav class="docs-menu"><a href="index.html">Getting started</a><a href="install.html">Install</a><a href="providers.html">Providers and keys</a><a href="personas.html">Personas</a><a href="tools.html">Tools</a><a href="skills.html">Skills</a><a href="sessions.html">Sessions</a><a href="import.html" class="is-on">Importing conversations</a><a href="commands.html">Commands</a><a href="codex.html">Codex-style interface</a><a href="config.html">Config files</a><a href="reference.html">Reference</a><a href="troubleshooting.html">Troubleshooting</a><a href="faq.html">FAQ</a></nav>
+</aside>
+<article class="prose">
+<p class="crumb"><a href="../index.html">Home</a> / <a href="index.html">Docs</a> / Importing conversations</p>
+<h1>Importing old conversations</h1>
+<p><code>nool import</code> turns an export of conversations from another app into real nool sessions on this machine: one session per conversation, with its title, its messages in order, and its persona and model recorded so a resume picks up in the right shape.</p>
+<pre><code>nool import conversations.json      # from a file
+cat conversations.json | nool import -   # or from stdin</code></pre>
+<p>Then <code>nool sessions</code> lists them next to your own, and <code>nool --resume 3</code> (or <code>/resume 3</code> inside nool) opens one and carries on.</p>
+
+<h2>What it does with the file</h2>
+<ul>
+  <li><strong>One session per conversation.</strong> Title kept; if the conversation has no title, the first thing you asked becomes one.</li>
+  <li><strong>Messages in order</strong>, with their roles. Timestamps are kept where the file has them, and the session's own dates come from the conversation.</li>
+  <li><strong>Persona and model.</strong> The persona is matched to the nool persona of the same id or name; the model is kept only when that provider is configured here. Otherwise the conversation keeps its title and messages and falls back to your default persona and model, and the import says how many did.</li>
+  <li><strong>Tool output becomes text.</strong> A tool result is folded into the assistant turn as <code>[tool result from &lt;name&gt;]</code> followed by the output, capped at 2000 characters. A replayed tool call would have no live call behind it, and providers reject a tool message that answers nothing.</li>
+  <li><strong>Nothing is sent anywhere.</strong> Import reads a file and writes session files under <code>~/.nool/sessions</code>. No provider is contacted, no key is used, no network call is made.</li>
+</ul>
+
+<h2>Tolerant by design</h2>
+<p>An entry that cannot be read is skipped with a reason instead of aborting the run. Missing titles, missing timestamps, missing personas, unknown providers, empty conversations and non-list message fields are all handled; the summary at the end says what went in and what did not:</p>
+<pre><code>$ nool import nool-conversations.json
+  Imported  42 conversations, 695 messages
+  394 tool results kept as text inside the assistant turn
+  5 conversations had no messages, nothing to import
+  1 conversation had no matching persona, using the default
+  19 conversations kept their title and messages but not their model (not configured here)
+  nothing was sent to any provider. pick one up with: nool sessions, then nool --resume N</code></pre>
+<p>Run it twice on the same file and the second run imports nothing: each session records the id of the conversation it came from, and an id already present is left alone.</p>
+
+<h2>What an import does not do</h2>
+<ul>
+  <li>It does not rebuild the original tool calls, so a resumed session cannot "re-run" an old tool step. The text is there; the capability is not replayed.</li>
+  <li>It does not copy attachments or images, because the export does not carry them.</li>
+  <li>It does not overwrite or merge into a session that already exists.</li>
+  <li>It does not rename your default persona or provider; it only records per-session choices.</li>
+</ul>
+
+<nav class="pager"><a class="pg-prev" href="sessions.html"><span>Previous</span><b>Sessions</b></a><a class="pg-next" href="commands.html"><span>Next</span><b>Commands</b></a></nav>
+</article>
+</div></main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <div class="foot-brand">
+      <svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><rect x="1.4" y="1.4" width="29.2" height="29.2" rx="8" stroke="currentColor" stroke-width="1.5" fill="none" opacity=".4"/><path d="M10 11l5 4.6-5 4.6" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 20.4h5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <span>nool <span class="ver">0.1.0</span></span>
+    </div>
+    <p data-i18n="foot.note">One file, your providers, your personas. Built for the terminal.</p>
+    <p class="foot-links"><a href="../docs/index.html">Docs</a> · <a href="../docs/reference.html">Reference</a> · <a href="../docs/troubleshooting.html">Troubleshooting</a></p>
+  </div>
+</footer>
+<script src="../data.js"></script>
+<script src="../runs.js"></script>
+<script src="../app.js"></script>
+</body>
+</html>
