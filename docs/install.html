@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Install · nool docs</title>
+<meta name="description" content="nool documentation: install">
+<meta name="theme-color" content="#0b0d10">
+<meta property="og:title" content="Install · nool docs">
+<meta property="og:description" content="nool documentation: install">
+<meta property="og:type" content="website">
+<link rel="icon" href="../favicon.svg">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="a11y.skip">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="../index.html" aria-label="nool home">
+      <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><rect x="1.4" y="1.4" width="29.2" height="29.2" rx="8" stroke="currentColor" stroke-width="1.5" fill="none" opacity=".4"/><path d="M10 11l5 4.6-5 4.6" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 20.4h5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <span>nool</span><span class="ver">0.1</span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="../index.html#features">Features</a>
+      <a href="../index.html#install">Install</a>
+      <a href="../docs/index.html" class="is-on">Docs</a>
+      <a href="../index.html#personas">Personas</a>
+      <a href="../index.html#providers">Providers</a>
+    </nav>
+    <div class="head-actions">
+      
+      <a class="btn btn-sm" href="../index.html#install">Get nool</a>
+      <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="wrap docs-layout"><aside class="docs-side">
+  <button class="side-toggle" type="button" aria-expanded="false">Docs menu</button>
+  <nav class="docs-menu"><a href="index.html">Getting started</a><a href="install.html" class="is-on">Install</a><a href="providers.html">Providers and keys</a><a href="personas.html">Personas</a><a href="tools.html">Tools</a><a href="sessions.html">Sessions</a><a href="commands.html">Commands</a><a href="config.html">Config files</a><a href="reference.html">Reference</a><a href="troubleshooting.html">Troubleshooting</a><a href="faq.html">FAQ</a></nav>
+</aside>
+<article class="prose">
+<p class="crumb"><a href="../index.html">Home</a> / <a href="index.html">Docs</a> / Install</p>
+<h1>Install</h1>
+<p>nool is a folder: <code>nool.py</code>, <code>data/</code>, two launchers and two installers. Nothing is compiled, nothing is fetched at runtime, and there is no package to keep up to date beyond the folder itself.</p>
+
+<h2>Requirements</h2>
+<ul>
+  <li><strong>Python 3.8+</strong>. On Windows, install from python.org and tick <em>Add python.exe to PATH</em>, or use <code>py -3</code>.</li>
+  <li><strong>A key</strong> from any provider in <code>data/providers.json</code>.</li>
+  <li><strong>Optional:</strong> Git Bash on Windows. If it is installed, the <code>bash</code> tool uses it; otherwise nool falls back to PowerShell, and then to <code>cmd</code>.</li>
+</ul>
+
+<h2>Windows</h2>
+<ol>
+  <li>Unzip <code>nool-0.1.0.zip</code> to <code>%USERPROFILE%\nool</code>. You should see <code>nool.py</code>, <code>nool.cmd</code>, <code>install.ps1</code>, <code>install.sh</code>, <code>data\</code>, <code>tests\</code> and <code>README.md</code>.</li>
+  <li>Open PowerShell in that folder and run the installer once:
+    <pre><code>powershell -ExecutionPolicy Bypass -File install.ps1</code></pre>
+    It copies the folder to <code>%LOCALAPPDATA%\nool</code>, writes <code>nool.cmd</code> next to the script, and appends that directory to your <em>user</em> PATH. It does not need admin rights.
+  </li>
+  <li>Open a <strong>new</strong> terminal (PATH changes only reach new windows) and check it:
+    <pre><code>nool --version
+nool doctor</code></pre>
+  </li>
+</ol>
+<div class="note"><b>No install needed.</b> <code>nool.cmd</code> in the folder runs the tool from wherever it sits: <code>C:\Users\you\nool\nool.cmd</code>.</div>
+
+<h2>macOS and Linux</h2>
+<ol>
+  <li>Unzip somewhere permanent:
+    <pre><code>unzip nool-0.1.0.zip -d ~/nool</code></pre>
+  </li>
+  <li>Install the command:
+    <pre><code>cd ~/nool &amp;&amp; bash install.sh</code></pre>
+    This writes a two-line launcher at <code>~/.local/bin/nool</code> pointing at <code>nool.py</code> and tells you if that directory is not on your PATH.
+  </li>
+  <li>Verify:
+    <pre><code>nool doctor</code></pre>
+  </li>
+</ol>
+<p>If <code>~/.local/bin</code> is not on your PATH, add one line to <code>~/.zshrc</code> or <code>~/.bashrc</code>:</p>
+<pre><code>export PATH="$HOME/.local/bin:$PATH"</code></pre>
+
+<h2>Run it without installing</h2>
+<pre><code>python3 /path/to/nool/nool.py</code></pre>
+<p>Everything works the same; only the <code>nool</code> shortcut is missing.</p>
+
+<h2>Add a key</h2>
+<p>One key per provider. The input is hidden and the key never appears in your shell history:</p>
+<pre><code>nool key set CoArena
+nool key set Jarvis</code></pre>
+<p>List what you have, or remove one:</p>
+<pre><code>nool key list
+nool key clear XingChi</code></pre>
+<p>Keys are written to <code>~/.nool/keys.json</code> with owner-only permissions, one entry per provider id.</p>
+
+<h2>Check the install</h2>
+<p><code>nool doctor</code> prints the interpreter, the data files it found, the config and session directories, the shell it will use, and the key status of every provider. To test a key and base URL against the provider's own <code>/models</code> endpoint:</p>
+<pre><code>nool doctor --ping Jarvis</code></pre>
+
+<h2>Troubleshooting the install</h2>
+<h3><code>nool</code> is not recognised</h3>
+<p>The installer added the directory to your user PATH but your current terminal was opened before that. Open a new one, or run <code>%LOCALAPPDATA%\nool\nool.cmd</code> directly.</p>
+<h3>PowerShell blocks the script</h3>
+<p><code>install.ps1</code> is a plain text script; the <code>-ExecutionPolicy Bypass</code> flag in the command above runs it for that one invocation without changing your machine's policy.</p>
+<h3><code>python3</code> is not recognised on Windows</h3>
+<p>Windows usually installs <code>python.exe</code> or the <code>py</code> launcher, not <code>python3</code>. nool creates a <code>python3</code> shim in <code>~/.nool/bin</code> and puts it first on PATH for tool commands, so a model that writes <code>python3 script.py</code> still works. If that shim cannot be created, tell the model to use <code>python</code>; the environment block it sees already says which command to use.</p>
+
+<h2>Uninstall</h2>
+<pre><code># Windows
+Remove-Item -Recurse "$env:LOCALAPPDATA\nool"
+# macOS / Linux
+rm -rf ~/nool ~/.local/bin/nool</code></pre>
+<p>Your keys and sessions live in <code>~/.nool</code>; delete that too if you want them gone.</p>
+
+<nav class="pager"><a class="pg-prev" href="index.html"><span>Previous</span><b>Getting started</b></a><a class="pg-next" href="providers.html"><span>Next</span><b>Providers and keys</b></a></nav>
+</article>
+</div></main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <div class="foot-brand">
+      <svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><rect x="1.4" y="1.4" width="29.2" height="29.2" rx="8" stroke="currentColor" stroke-width="1.5" fill="none" opacity=".4"/><path d="M10 11l5 4.6-5 4.6" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 20.4h5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <span>nool <span class="ver">0.1.0</span></span>
+    </div>
+    <p data-i18n="foot.note">One file, your providers, your personas. Built for the terminal.</p>
+    <p class="foot-links"><a href="../docs/index.html">Docs</a> · <a href="../docs/reference.html">Reference</a> · <a href="../docs/troubleshooting.html">Troubleshooting</a></p>
+  </div>
+</footer>
+<script src="../data.js"></script>
+<script src="../runs.js"></script>
+<script src="../app.js"></script>
+</body>
+</html>
