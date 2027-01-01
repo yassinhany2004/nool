@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FAQ · nool docs</title>
+<meta name="description" content="nool documentation: faq">
+<meta name="theme-color" content="#0b0d10">
+<meta property="og:title" content="FAQ · nool docs">
+<meta property="og:description" content="nool documentation: faq">
+<meta property="og:type" content="website">
+<link rel="icon" href="../favicon.svg">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="a11y.skip">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="../index.html" aria-label="nool home">
+      <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><rect x="1.4" y="1.4" width="29.2" height="29.2" rx="8" stroke="currentColor" stroke-width="1.5" fill="none" opacity=".4"/><path d="M10 11l5 4.6-5 4.6" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 20.4h5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <span>nool</span><span class="ver">0.1</span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="../index.html#features">Features</a>
+      <a href="../index.html#install">Install</a>
+      <a href="../docs/index.html" class="is-on">Docs</a>
+      <a href="../index.html#personas">Personas</a>
+      <a href="../index.html#providers">Providers</a>
+    </nav>
+    <div class="head-actions">
+      
+      <a class="btn btn-sm" href="../index.html#install">Get nool</a>
+      <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="wrap docs-layout"><aside class="docs-side">
+  <button class="side-toggle" type="button" aria-expanded="false">Docs menu</button>
+  <nav class="docs-menu"><a href="index.html">Getting started</a><a href="install.html">Install</a><a href="providers.html">Providers and keys</a><a href="personas.html">Personas</a><a href="tools.html">Tools</a><a href="sessions.html">Sessions</a><a href="commands.html">Commands</a><a href="config.html">Config files</a><a href="reference.html">Reference</a><a href="troubleshooting.html">Troubleshooting</a><a href="faq.html" class="is-on">FAQ</a></nav>
+</aside>
+<article class="prose">
+<p class="crumb"><a href="../index.html">Home</a> / <a href="index.html">Docs</a> / FAQ</p>
+<h1>FAQ</h1>
+
+<h2>Does it really never ask for permission?</h2>
+<p>Correct. There is no approval layer: no "allow this edit?", no "run this command?", no allow-list, no refusal path. It writes and executes, and prints every call with its output. Only point it at code you are willing to let an agent change, and keep it in git.</p>
+
+<h2>How is this different from OpenCode?</h2>
+<p>Same shape, much smaller: one Python file instead of a TypeScript application, no plugin system, no LSP integration, no TUI panes. What it keeps is the part that matters day to day: the tool loop, streaming, sessions, provider switching, and a persona library that is already yours. It also speaks the Responses API, which several of your providers require.</p>
+
+<h2>Which providers work?</h2>
+<p>Anything that speaks OpenAI Chat Completions or the OpenAI Responses API, with a base URL and a key. The shipped list has CoArena, Jarvis, NVIDIA NIM, XingChi and مجانا; adding another is one JSON entry.</p>
+
+<h2>Where are my keys?</h2>
+<p>In <code>~/.nool/keys.json</code>, one entry per provider id, written with owner-only permissions. They are sent only to the provider you selected, in an <code>Authorization: Bearer</code> header. They are never written into a session file and never printed by <code>nool doctor</code>.</p>
+
+<h2>Does it send my code anywhere else?</h2>
+<p>No. The only network requests are to the provider endpoint you selected, plus the optional <code>nool doctor --ping</code> check against the same endpoint. There is no telemetry.</p>
+
+<h2>Can it break my project?</h2>
+<p>Yes. It edits files and runs commands as you, with your permissions, and <code>write</code> overwrites without a backup. Commit before a big session. The agent is instructed to read before editing and to run tests after, which reduces the damage but does not remove it.</p>
+
+<h2>Does it work offline?</h2>
+<p>No. It needs the provider for every step. Nothing else about the tool needs a network.</p>
+
+<h2>What does "no dependencies" mean here?</h2>
+<p>Python's standard library only: <code>urllib</code> for HTTP and server-sent events, <code>subprocess</code> for commands, <code>json</code>, <code>re</code>, <code>glob</code>. No <code>pip install</code>, no virtualenv, no Node.</p>
+
+<h2>Can I use it in a script or a hook?</h2>
+<p>Yes: <code>nool -p "task"</code> runs one task, prints the result and exits with 0. Combine it with <code>--cwd</code> to point it at a directory. Keep in mind that it can edit files, so do not wire it into anything that runs unattended against a repository you care about.</p>
+
+<h2>How do I make it follow my project's conventions?</h2>
+<p>Put a <code>NOOL.md</code> (or <code>AGENTS.md</code>, or <code>CLAUDE.md</code>) in the project root. Its text is added to the system prompt for every session started in that directory. <code>/init</code> writes a first version by reading the project.</p>
+
+<h2>Is there a plan mode or a read-only mode?</h2>
+<p>No. There is one mode: it acts. If you want analysis without changes, say so in the message; the model can read files and run read-only commands. That is an instruction, not a guarantee.</p>
+
+<h2>What is the licence and where is the code?</h2>
+<p>It is your tool: one file, <code>nool.py</code>, in the folder you installed. Read it, fork it, change the system prompt. The site you are reading is static HTML with no build step.</p>
+
+<nav class="pager"><a class="pg-prev" href="troubleshooting.html"><span>Previous</span><b>Troubleshooting</b></a></nav>
+</article>
+</div></main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <div class="foot-brand">
+      <svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><rect x="1.4" y="1.4" width="29.2" height="29.2" rx="8" stroke="currentColor" stroke-width="1.5" fill="none" opacity=".4"/><path d="M10 11l5 4.6-5 4.6" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 20.4h5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <span>nool <span class="ver">0.1.0</span></span>
+    </div>
+    <p data-i18n="foot.note">One file, your providers, your personas. Built for the terminal.</p>
+    <p class="foot-links"><a href="../docs/index.html">Docs</a> · <a href="../docs/reference.html">Reference</a> · <a href="../docs/troubleshooting.html">Troubleshooting</a></p>
+  </div>
+</footer>
+<script src="../data.js"></script>
+<script src="../runs.js"></script>
+<script src="../app.js"></script>
+</body>
+</html>
