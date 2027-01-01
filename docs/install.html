@@ -83,6 +83,16 @@ nool doctor</code></pre>
 <p>If <code>~/.local/bin</code> is not on your PATH, add one line to <code>~/.zshrc</code> or <code>~/.bashrc</code>:</p>
 <pre><code>export PATH="$HOME/.local/bin:$PATH"</code></pre>
 
+<h2>Android (Termux, or Ubuntu in an app)</h2>
+<p>nool runs on a phone as long as Python 3.8+ is there. Nothing in it needs a desktop, a server or a compiler.</p>
+<pre><code>pkg install python        # Termux; skip if python3 already works
+cd /storage/emulated/0/nool-0.1.0
+python3 nool.py</code></pre>
+<p>That last line is the install: run it from the folder nool lives in, or from anywhere with the full path:</p>
+<pre><code>python3 /storage/emulated/0/nool-0.1.0/nool.py</code></pre>
+<p><code>install.sh</code> still works and writes a launcher, but shared storage (<code>/storage/emulated/0</code>, SD cards, FAT) has no execute permission, so a launcher written there cannot run. The installer detects that and prints the command to use instead: <code>bash &lt;launcher&gt;</code> or <code>python3 nool.py</code>. If your home is not writable, nool keeps its config next to itself (<code>&lt;nool folder&gt;/.nool</code>) and falls back to the temp dir, so it always starts; <code>nool doctor</code> prints the path it chose.</p>
+<p>A phone keyboard has no arrow keys for history and no <code>Ctrl</code> for some shortcuts; slash commands, <code>@file</code> and typing a task all work normally.</p>
+
 <h2>Run it without installing</h2>
 <pre><code>python3 /path/to/nool/nool.py</code></pre>
 <p>Everything works the same; only the <code>nool</code> shortcut is missing.</p>
