@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-lang="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>nool — the coding agent in your terminal</title>
+<meta name="description" content="nool is a single-file terminal coding agent. It reads and edits your files, runs commands and keeps going. 67 personas, your own providers, no approval prompts.">
+<meta name="theme-color" content="#0b0d10">
+<meta property="og:title" content="nool — the coding agent in your terminal">
+<meta property="og:description" content="nool is a single-file terminal coding agent. It reads and edits your files, runs commands and keeps going. 67 personas, your own providers, no approval prompts.">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="a11y.skip">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="index.html" aria-label="nool home">
+      <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><rect x="1.4" y="1.4" width="29.2" height="29.2" rx="8" stroke="currentColor" stroke-width="1.5" fill="none" opacity=".4"/><path d="M10 11l5 4.6-5 4.6" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 20.4h5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <span>nool</span><span class="ver">0.1</span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="index.html#features" class="is-on">Features</a>
+      <a href="index.html#install">Install</a>
+      <a href="docs/index.html">Docs</a>
+      <a href="index.html#personas">Personas</a>
+      <a href="index.html#providers">Providers</a>
+    </nav>
+    <div class="head-actions">
+      <button class="lang" id="langBtn" type="button" aria-label="Switch language">ع</button>
+      <a class="btn btn-sm" href="index.html#install">Get nool</a>
+      <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="dot"></span><span data-i18n="hero.eyebrow">single file · python 3.8+ · no server</span></p>
+      <h1 data-i18n="hero.title">The coding agent that lives in your terminal.</h1>
+      <p class="lede" data-i18n="hero.sub">nool reads your files, edits them, runs commands and keeps going until the job is done. Bring any OpenAI-compatible provider, pick one of 67 personas, and never click <em>approve</em> again.</p>
+      <div class="cta-row">
+        <a class="btn" href="#install" data-i18n="hero.cta1">Install it</a>
+        <a class="btn btn-ghost" href="#run" data-i18n="hero.cta2">See a real run</a>
+      </div>
+      <div class="cmd" role="group" aria-label="Quick start">
+        <span class="cmd-prompt">$</span>
+        <code id="quickCmd">python nool.py</code>
+        <button class="copy" data-copy="#quickCmd" data-i18n-aria="a11y.copy" aria-label="Copy">copy</button>
+      </div>
+      <p class="hero-note" data-i18n="hero.note">Windows, macOS and Linux. Keys stay on your machine in <code>~/.nool/keys.json</code>.</p>
+    </div>
+
+    <div class="term" aria-label="Example session">
+      <div class="term-bar"><span class="d"></span><span class="d"></span><span class="d"></span><span class="term-title">nool — ~/projects/notes</span></div>
+      <pre class="term-body"><span class="t-mute">$ nool</span>
+<span class="t-brand">nool</span> <span class="t-mute">0.1.0 · terminal coding agent</span>
+  <span class="t-mute">provider</span> CoArena <span class="t-mute">(chat) key set</span>
+  <span class="t-mute">model   </span> deepseek-v4-1-flash-1017
+  <span class="t-mute">persona </span> 👨‍💻 Senior Developer
+  <span class="t-mute">cwd     </span> ~/projects/notes
+
+<span class="t-cyan">›</span> add a slugify() helper, cover it with tests, run them
+
+<span class="t-mag">◆</span> <span class="t-b">ls</span>  <span class="t-mute">.</span>
+    <span class="t-mute">6 entries</span>
+<span class="t-mag">◆</span> <span class="t-b">read</span>  <span class="t-mute">utils.py</span>
+    <span class="t-mute">12 lines</span>
+<span class="t-mag">◆</span> <span class="t-b">edit</span>  <span class="t-mute">utils.py</span>
+    <span class="t-mute">edited utils.py</span> <span class="t-green">(+11/-0)</span>
+<span class="t-mag">◆</span> <span class="t-b">write</span>  <span class="t-mute">tests/test_utils.py</span>
+    <span class="t-mute">created tests/test_utils.py</span> <span class="t-green">(+18 lines)</span>
+<span class="t-mag">◆</span> <span class="t-b">bash</span>  <span class="t-mute">python3 -m unittest discover -s tests -v</span>
+    test_basic ... ok
+    test_punctuation ... ok
+    test_accents ... ok
+    <span class="t-green">exit 0</span>
+
+Done. <code>slugify()</code> is in utils.py, three tests pass.
+<span class="t-mute">· 14.7k in · 1.4k out · 6.2s</span><span class="caret">▌</span></pre>
+    </div>
+  </div>
+  <div class="wrap stats">
+    <div><b data-count="personas">67</b><span data-i18n="stat.personas">personas</span></div>
+    <div><b data-count="providers">5</b><span data-i18n="stat.providers">providers</span></div>
+    <div><b data-count="models">54</b><span data-i18n="stat.models">models</span></div>
+    <div><b data-count="tools">8</b><span data-i18n="stat.tools">tools</span></div>
+  </div>
+</section>
+
+<section class="section" id="features">
+  <div class="wrap">
+    <h2 data-i18n="feat.title">It does the work, not just the talking</h2>
+    <p class="sub" data-i18n="feat.sub">A small agent loop with real tools and no permission theatre. Same shape as the big terminals, one file you can read in an afternoon.</p>
+    <div class="cards">
+      <article class="card">
+        <div class="ico" aria-hidden="true">◆</div>
+        <h3 data-i18n="f1.title">Real tools</h3>
+        <p data-i18n="f1.body">read, write, edit, ls, glob, grep, bash and todo. Every call returns real output the model has to look at before it continues.</p>
+      </article>
+      <article class="card">
+        <div class="ico" aria-hidden="true">⚡</div>
+        <h3 data-i18n="f2.title">No approval prompts</h3>
+        <p data-i18n="f2.body">It edits and runs without stopping to ask. Nothing is sandboxed and nothing is hidden: you see each tool call and its output as it happens.</p>
+      </article>
+      <article class="card">
+        <div class="ico" aria-hidden="true">↔</div>
+        <h3 data-i18n="f3.title">Any OpenAI-compatible endpoint</h3>
+        <p data-i18n="f3.body">A base URL, a key, a model id. Chat Completions or the newer Responses API, chosen per provider in the data file.</p>
+      </article>
+      <article class="card">
+        <div class="ico" aria-hidden="true">👤</div>
+        <h3 data-i18n="f4.title">Your 67 personas</h3>
+        <p data-i18n="f4.body">Straight from your studio export: 16 built-in and 51 of your own, each with its system prompt and temperature. Switch with <code>/persona</code>.</p>
+      </article>
+      <article class="card">
+        <div class="ico" aria-hidden="true">⟲</div>
+        <h3 data-i18n="f5.title">Sessions that survive</h3>
+        <p data-i18n="f5.body">Every turn is saved to <code>~/.nool/sessions</code>. Come back with <code>nool -c</code>, or pick one from <code>/sessions</code> and keep going.</p>
+      </article>
+      <article class="card">
+        <div class="ico" aria-hidden="true">▤</div>
+        <h3 data-i18n="f6.title">One file, no dependencies</h3>
+        <p data-i18n="f6.body">Python standard library only. No venv, no node, no build step. Copy <code>nool.py</code> anywhere and run it.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="install">
+  <div class="wrap">
+    <h2 data-i18n="inst.title">Install</h2>
+    <p class="sub" data-i18n="inst.sub">Two files matter: <code>nool.py</code> and <code>data/</code>. The installer just puts them somewhere tidy and adds a <code>nool</code> command to your PATH.</p>
+
+    <div class="tabs" role="tablist" aria-label="Platform">
+      <button role="tab" class="tab is-on" data-tab="win" aria-selected="true">Windows</button>
+      <button role="tab" class="tab" data-tab="unix" aria-selected="false">macOS / Linux</button>
+    </div>
+
+    <div class="panel is-on" id="tab-win">
+      <ol class="steps">
+        <li>
+          <h3 data-i18n="inst.w1.t">Unzip the download</h3>
+          <p data-i18n="inst.w1.b">Put the folder at <code>%USERPROFILE%\nool</code>. You should see <code>nool.py</code>, <code>nool.cmd</code>, <code>install.ps1</code> and <code>data\</code>.</p>
+        </li>
+        <li>
+          <h3 data-i18n="inst.w2.t">Run the installer once</h3>
+          <p data-i18n="inst.w2.b">In PowerShell, inside that folder:</p>
+          <div class="cmd"><span class="cmd-prompt">&gt;</span><code id="ps1">powershell -ExecutionPolicy Bypass -File install.ps1</code><button class="copy" data-copy="#ps1">copy</button></div>
+        </li>
+        <li>
+          <h3 data-i18n="inst.w3.t">Add your key</h3>
+          <p data-i18n="inst.w3.b">One key per provider, typed once, input hidden:</p>
+          <div class="cmd"><span class="cmd-prompt">&gt;</span><code id="ps2">nool key set CoArena</code><button class="copy" data-copy="#ps2">copy</button></div>
+        </li>
+        <li>
+          <h3 data-i18n="inst.w4.t">Open a project and talk</h3>
+          <div class="cmd"><span class="cmd-prompt">&gt;</span><code id="ps3">cd C:\Users\you\projects\notes</code><button class="copy" data-copy="#ps3">copy</button></div>
+          <div class="cmd"><span class="cmd-prompt">&gt;</span><code id="ps4">nool</code><button class="copy" data-copy="#ps4">copy</button></div>
+        </li>
+      </ol>
+    </div>
+
+    <div class="panel" id="tab-unix">
+      <ol class="steps">
+        <li>
+          <h3 data-i18n="inst.u1.t">Unzip it</h3>
+          <div class="cmd"><span class="cmd-prompt">$</span><code id="u1">unzip nool-0.1.0.zip -d ~/nool</code><button class="copy" data-copy="#u1">copy</button></div>
+        </li>
+        <li>
+          <h3 data-i18n="inst.u2.t">Install the command</h3>
+          <div class="cmd"><span class="cmd-prompt">$</span><code id="u2">cd ~/nool &amp;&amp; bash install.sh</code><button class="copy" data-copy="#u2">copy</button></div>
+        </li>
+        <li>
+          <h3 data-i18n="inst.u3.t">Add your key</h3>
+          <div class="cmd"><span class="cmd-prompt">$</span><code id="u3">nool key set CoArena</code><button class="copy" data-copy="#u3">copy</button></div>
+        </li>
+        <li>
+          <h3 data-i18n="inst.u4.t">Run it in a project</h3>
+          <div class="cmd"><span class="cmd-prompt">$</span><code id="u4">cd ~/projects/notes &amp;&amp; nool</code><button class="copy" data-copy="#u4">copy</button></div>
+        </li>
+      </ol>
+    </div>
+
+    <div class="reqs">
+      <h3 data-i18n="inst.req.t">What it needs</h3>
+      <ul>
+        <li data-i18n="inst.req.1">Python 3.8 or newer. On Windows, install from python.org and tick “Add python.exe to PATH”.</li>
+        <li data-i18n="inst.req.2">One API key from any provider in your list. Nothing else, no account with us.</li>
+        <li data-i18n="inst.req.3">Optional: Git Bash on Windows, so the <code>bash</code> tool runs real bash instead of <code>cmd</code>.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="run">
+  <div class="wrap">
+    <h2 data-i18n="run.title">A real run, not a mock-up</h2>
+    <p class="sub" data-i18n="run.sub">This is the actual terminal output from the build: a scripted provider replaying a full task, and a live model on a free endpoint doing a smaller one. Nothing was edited by hand.</p>
+    <div class="tabs" role="tablist" aria-label="Run">
+      <button role="tab" class="tab is-on" data-tab="run1" aria-selected="true" data-i18n="run.tab1">Scripted provider · full task</button>
+      <button role="tab" class="tab" data-tab="run2" aria-selected="false" data-i18n="run.tab2">Live model · cut short by the free endpoint</button>
+      <button role="tab" class="tab" data-tab="run3" aria-selected="false" data-i18n="run.tab3">Responses API</button>
+    </div>
+    <div class="panel is-on" id="tab-run1"><pre class="log" id="log1"></pre></div>
+    <div class="panel" id="tab-run2"><pre class="log" id="log2"></pre></div>
+    <div class="panel" id="tab-run3"><pre class="log" id="log3"></pre></div>
+  </div>
+</section>
+
+<section class="section alt" id="personas">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <h2 data-i18n="per.title">The personas you already have</h2>
+        <p class="sub" data-i18n="per.sub">Loaded from <code>data/personas.json</code>, not baked into the code. 16 built-in, 51 yours, each with its own system prompt and temperature.</p>
+      </div>
+      <div class="count-pill"><b id="personaCount">67</b> <span data-i18n="per.count">personas</span></div>
+    </div>
+    <div class="filters">
+      <input type="search" id="personaSearch" class="search" placeholder="Search by name or id" data-i18n-ph="per.search" aria-label="Search personas">
+      <div class="chips" id="personaChips">
+        <button class="chip is-on" data-filter="all" data-i18n="per.f.all">All</button>
+        <button class="chip" data-filter="builtin" data-i18n="per.f.builtin">Built-in</button>
+        <button class="chip" data-filter="mine" data-i18n="per.f.mine">Mine</button>
+        <button class="chip" data-filter="ar" data-i18n="per.f.ar">Arabic</button>
+        <button class="chip" data-filter="en" data-i18n="per.f.en">English</button>
+      </div>
+    </div>
+    <div class="persona-grid" id="personaGrid"></div>
+    <p class="empty" id="personaEmpty" hidden data-i18n="per.empty">Nothing matches that search.</p>
+  </div>
+</section>
+
+<section class="section" id="providers">
+  <div class="wrap">
+    <h2 data-i18n="prov.title">Your providers, your keys</h2>
+    <p class="sub" data-i18n="prov.sub">Five providers and 54 models, read from <code>data/providers.json</code>. Keys live in <code>~/.nool/keys.json</code> and are keyed per provider id, so two accounts on the same base URL stay separate.</p>
+    <div class="prov-grid" id="provGrid"></div>
+    <div class="callout">
+      <h3 data-i18n="prov.note.t">Two things that trip up other clients</h3>
+      <p data-i18n="prov.note.b">Jarvis and XingChi speak the Responses API, not Chat Completions; nool reads the protocol from the provider entry and switches wire format. CoArena and مجانا share a base URL with different keys, so the tool never keys anything by URL alone.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="how">
+  <div class="wrap">
+    <h2 data-i18n="how.title">How a turn works</h2>
+    <div class="flow">
+      <div class="flow-step"><span>1</span><h3 data-i18n="how.1.t">You type</h3><p data-i18n="how.1.b">Plain words in the directory you care about. <code>/persona</code> and <code>/model</code> switch behaviour mid-session.</p></div>
+      <div class="flow-step"><span>2</span><h3 data-i18n="how.2.t">It calls tools</h3><p data-i18n="how.2.b">The model asks for a file read or a command; nool runs it and feeds back the real output, streaming as it goes.</p></div>
+      <div class="flow-step"><span>3</span><h3 data-i18n="how.3.t">It loops until done</h3><p data-i18n="how.3.b">Edit, run, read the error, fix it. The session is saved every turn, so a crash costs you nothing.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <div class="wrap narrow">
+    <h2 data-i18n="faq.title">Questions</h2>
+    <details open><summary data-i18n="q1.q">Does it really never ask for permission?</summary><p data-i18n="q1.a">Correct. There is no approval layer at all: no “allow this edit?”, no “run this command?”. It writes and executes, and shows you every call. Only run it on code you are willing to let an agent touch.</p></details>
+    <details><summary data-i18n="q2.q">Where are my keys?</summary><p data-i18n="q2.a">In <code>~/.nool/keys.json</code>, one entry per provider id, written with owner-only permissions. They are never sent anywhere except to the provider you selected.</p></details>
+    <details><summary data-i18n="q3.q">What if my provider is not in the list?</summary><p data-i18n="q3.a">Add an entry to <code>data/providers.json</code> (or <code>~/.nool/providers.json</code>): name, protocol, base URL, models. Anything that speaks OpenAI Chat Completions or the Responses API works.</p></details>
+    <details><summary data-i18n="q4.q">Does it work on Windows?</summary><p data-i18n="q4.a">Yes, in cmd, PowerShell or Windows Terminal. The <code>bash</code> tool uses Git Bash when it is installed and falls back to <code>cmd</code>.</p></details>
+    <details><summary data-i18n="q5.q">How is this different from OpenCode?</summary><p data-i18n="q5.a">Same shape, smaller: one Python file instead of a TypeScript app, your persona library built in, no permission prompts, and a provider list that already knows about the Responses API.</p></details>
+    <details><summary data-i18n="q6.q">Can it break my project?</summary><p data-i18n="q6.a">It can, and it runs as you, with your permissions. Keep projects in git and commit before a big session. The agent is told to read before it edits and to run tests after.</p></details>
+  </div>
+</section>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <div class="foot-brand">
+      <svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><rect x="1.4" y="1.4" width="29.2" height="29.2" rx="8" stroke="currentColor" stroke-width="1.5" fill="none" opacity=".4"/><path d="M10 11l5 4.6-5 4.6" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 20.4h5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <span>nool <span class="ver">0.1.0</span></span>
+    </div>
+    <p data-i18n="foot.note">One file, your providers, your personas. Built for the terminal.</p>
+    <p class="foot-links"><a href="docs/index.html">Docs</a> · <a href="docs/reference.html">Reference</a> · <a href="docs/troubleshooting.html">Troubleshooting</a></p>
+  </div>
+</footer>
+<script src="data.js"></script>
+<script src="runs.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
