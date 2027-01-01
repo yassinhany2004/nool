@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tools · nool docs</title>
+<meta name="description" content="nool documentation: tools">
+<meta name="theme-color" content="#0b0d10">
+<meta property="og:title" content="Tools · nool docs">
+<meta property="og:description" content="nool documentation: tools">
+<meta property="og:type" content="website">
+<link rel="icon" href="../favicon.svg">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="a11y.skip">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="../index.html" aria-label="nool home">
+      <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><rect x="1.4" y="1.4" width="29.2" height="29.2" rx="8" stroke="currentColor" stroke-width="1.5" fill="none" opacity=".4"/><path d="M10 11l5 4.6-5 4.6" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 20.4h5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <span>nool</span><span class="ver">0.1</span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="../index.html#features">Features</a>
+      <a href="../index.html#install">Install</a>
+      <a href="../docs/index.html" class="is-on">Docs</a>
+      <a href="../index.html#personas">Personas</a>
+      <a href="../index.html#providers">Providers</a>
+    </nav>
+    <div class="head-actions">
+      
+      <a class="btn btn-sm" href="../index.html#install">Get nool</a>
+      <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="wrap docs-layout"><aside class="docs-side">
+  <button class="side-toggle" type="button" aria-expanded="false">Docs menu</button>
+  <nav class="docs-menu"><a href="index.html">Getting started</a><a href="install.html">Install</a><a href="providers.html">Providers and keys</a><a href="personas.html">Personas</a><a href="tools.html" class="is-on">Tools</a><a href="sessions.html">Sessions</a><a href="commands.html">Commands</a><a href="config.html">Config files</a><a href="reference.html">Reference</a><a href="troubleshooting.html">Troubleshooting</a><a href="faq.html">FAQ</a></nav>
+</aside>
+<article class="prose">
+<p class="crumb"><a href="../index.html">Home</a> / <a href="index.html">Docs</a> / Tools</p>
+<h1>Tools</h1>
+<p>Eight tools, defined in <code>nool.py</code> and sent to the model with every request. The model chooses them; nool runs them immediately, prints the call and the result, and hands the result back.</p>
+
+<div class="warn"><b>No approval step.</b> There is no confirmation before a write, an edit, a delete or a command, and no allow-list. The agent runs as you, with your permissions. Keep work in git and commit before a long session.</div>
+
+<h2>The tools</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Tool</th><th>Parameters</th><th>Behaviour</th></tr></thead>
+<tbody>
+<tr><td><code>read</code></td><td><code>path</code>, <code>offset</code>=1, <code>limit</code>=800</td><td>numbered lines, up to 2500 lines per call; refuses binary files; reports the total when it truncates</td></tr>
+<tr><td><code>write</code></td><td><code>path</code>, <code>content</code></td><td>creates parent directories, overwrites, reports bytes, lines and a diff when the file existed</td></tr>
+<tr><td><code>edit</code></td><td><code>path</code>, <code>old_string</code>, <code>new_string</code>, <code>replace_all</code></td><td>exact replace; tolerates trailing-whitespace drift; refuses an ambiguous match unless <code>replace_all</code> is set; returns a diff</td></tr>
+<tr><td><code>ls</code></td><td><code>path</code>=<code>.</code>, <code>depth</code>=2</td><td>directory tree, depth 1–4, skips <code>.git</code>, <code>node_modules</code>, <code>__pycache__</code>, <code>dist</code>, <code>build</code>, <code>.venv</code> and friends</td></tr>
+<tr><td><code>glob</code></td><td><code>pattern</code>, <code>path</code></td><td>glob patterns such as <code>**/*.py</code>, up to 500 results</td></tr>
+<tr><td><code>grep</code></td><td><code>pattern</code>, <code>path</code>, <code>include</code></td><td>Python regex over file contents, returns <code>path:line: text</code>, up to 200 matches, skips binaries and files over 2 MB</td></tr>
+<tr><td><code>bash</code></td><td><code>command</code>, <code>timeout</code>=120</td><td>runs in the session directory, returns combined output and the exit code, kills the whole process tree on timeout (max 900s)</td></tr>
+<tr><td><code>todo</code></td><td><code>todos</code>: list of <code>{content, status}</code></td><td>the plan shown to you; <code>pending</code>, <code>in_progress</code>, <code>completed</code></td></tr>
+</tbody></table></div>
+
+<h2>Paths</h2>
+<p>Relative paths resolve against the session's working directory, not the shell's. <code>/cd</code> moves it, and it is stored with the session, so resuming tomorrow continues in the same folder.</p>
+
+<h2>Which shell <code>bash</code> uses</h2>
+<p>The tool is called <code>bash</code> on every platform, but what runs depends on your machine. The environment block tells the model which one it has, so it can write commands that fit:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Platform</th><th>Default</th><th>How it is chosen</th></tr></thead>
+<tbody>
+<tr><td>macOS / Linux</td><td><code>bash -lc</code></td><td>falls back to <code>/bin/sh</code> if bash is missing</td></tr>
+<tr><td>Windows with Git Bash</td><td><code>bash -lc</code></td><td>Git Bash on PATH</td></tr>
+<tr><td>Windows without it</td><td>PowerShell</td><td><code>pwsh</code> or <code>powershell</code>, non-interactive</td></tr>
+<tr><td>Windows, no PowerShell</td><td><code>cmd /c</code></td><td>last resort</td></tr>
+</tbody></table></div>
+<p>Override it in <code>~/.nool/config.json</code> with <code>"shell": "bash" | "powershell" | "cmd" | "sh"</code>. <code>nool doctor</code> prints the one in effect.</p>
+<p>On Windows, <code>~/.nool/bin</code> is put first on PATH for tool commands and holds a <code>python3</code> shim that forwards to <code>python</code> or <code>py -3</code>, so the command a model usually writes works even though Windows rarely exposes <code>python3.exe</code>.</p>
+
+<h2>Output limits</h2>
+<ul>
+  <li>Each tool result is capped at 40,000 characters; the middle is cut and the cut is labelled.</li>
+  <li><code>ls</code> stops at 600 entries, <code>grep</code> at 200 matches, <code>glob</code> at 500 files.</li>
+  <li>Terminal display shows the first 10 and last 3 lines of a command's output; the model receives more.</li>
+  <li>History is trimmed at about 900,000 characters, oldest turns first, never leaving a tool result without its call.</li>
+</ul>
+
+<h2>What the tools deliberately do not do</h2>
+<ul>
+  <li>No <code>git</code> wrapper, no test runner, no package manager: the shell does that, with real output.</li>
+  <li>No network tool. If a task needs the web, the model uses <code>bash</code> and whatever you have installed.</li>
+  <li>No sandbox, no trash, no undo. <code>write</code> overwrites.</li>
+</ul>
+
+<nav class="pager"><a class="pg-prev" href="personas.html"><span>Previous</span><b>Personas</b></a><a class="pg-next" href="sessions.html"><span>Next</span><b>Sessions</b></a></nav>
+</article>
+</div></main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <div class="foot-brand">
+      <svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><rect x="1.4" y="1.4" width="29.2" height="29.2" rx="8" stroke="currentColor" stroke-width="1.5" fill="none" opacity=".4"/><path d="M10 11l5 4.6-5 4.6" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 20.4h5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <span>nool <span class="ver">0.1.0</span></span>
+    </div>
+    <p data-i18n="foot.note">One file, your providers, your personas. Built for the terminal.</p>
+    <p class="foot-links"><a href="../docs/index.html">Docs</a> · <a href="../docs/reference.html">Reference</a> · <a href="../docs/troubleshooting.html">Troubleshooting</a></p>
+  </div>
+</footer>
+<script src="../data.js"></script>
+<script src="../runs.js"></script>
+<script src="../app.js"></script>
+</body>
+</html>
