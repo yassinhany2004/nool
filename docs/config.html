@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Config files · nool docs</title>
+<meta name="description" content="nool documentation: config files">
+<meta name="theme-color" content="#0b0d10">
+<meta property="og:title" content="Config files · nool docs">
+<meta property="og:description" content="nool documentation: config files">
+<meta property="og:type" content="website">
+<link rel="icon" href="../favicon.svg">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="a11y.skip">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="../index.html" aria-label="nool home">
+      <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><rect x="1.4" y="1.4" width="29.2" height="29.2" rx="8" stroke="currentColor" stroke-width="1.5" fill="none" opacity=".4"/><path d="M10 11l5 4.6-5 4.6" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 20.4h5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <span>nool</span><span class="ver">0.1</span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="../index.html#features">Features</a>
+      <a href="../index.html#install">Install</a>
+      <a href="../docs/index.html" class="is-on">Docs</a>
+      <a href="../index.html#personas">Personas</a>
+      <a href="../index.html#providers">Providers</a>
+    </nav>
+    <div class="head-actions">
+      
+      <a class="btn btn-sm" href="../index.html#install">Get nool</a>
+      <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="wrap docs-layout"><aside class="docs-side">
+  <button class="side-toggle" type="button" aria-expanded="false">Docs menu</button>
+  <nav class="docs-menu"><a href="index.html">Getting started</a><a href="install.html">Install</a><a href="providers.html">Providers and keys</a><a href="personas.html">Personas</a><a href="tools.html">Tools</a><a href="sessions.html">Sessions</a><a href="commands.html">Commands</a><a href="config.html" class="is-on">Config files</a><a href="reference.html">Reference</a><a href="troubleshooting.html">Troubleshooting</a><a href="faq.html">FAQ</a></nav>
+</aside>
+<article class="prose">
+<p class="crumb"><a href="../index.html">Home</a> / <a href="index.html">Docs</a> / Config files</p>
+<h1>Config files</h1>
+<p>Everything nool keeps lives under <code>~/.nool</code>. Nothing is written anywhere else, and nothing leaves the machine except the requests to the provider you selected.</p>
+
+<h2>Layout</h2>
+<pre><code>~/.nool/
+├── config.json        selections and settings
+├── keys.json          one API key per provider id (chmod 600)
+├── providers.json     optional: extra providers, merged by id
+├── bin/               shims put first on PATH for tool commands (Windows)
+└── sessions/          one JSON file per session</code></pre>
+
+<h2>config.json</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Key</th><th>Default</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>provider_id</code></td><td>first provider with a key</td><td>selected provider</td></tr>
+<tr><td><code>model</code></td><td>the provider's <code>default_model</code></td><td>selected model id</td></tr>
+<tr><td><code>persona_id</code></td><td><code>builtin-developer-en</code></td><td>selected persona</td></tr>
+<tr><td><code>temperature</code></td><td><code>null</code></td><td><code>null</code> uses the persona's own temperature</td></tr>
+<tr><td><code>max_tokens</code></td><td><code>null</code></td><td><code>null</code> omits the field, which is safest across providers</td></tr>
+<tr><td><code>timeout</code></td><td><code>300</code></td><td>seconds for one model request</td></tr>
+<tr><td><code>shell</code></td><td><code>"auto"</code></td><td><code>auto</code>, <code>bash</code>, <code>powershell</code>, <code>cmd</code> or <code>sh</code> for the <code>bash</code> tool</td></tr>
+<tr><td><code>request_delay</code></td><td><code>0</code></td><td>seconds to wait between model requests, for free tiers that allow one at a time</td></tr>
+</tbody></table></div>
+<p>Edit it by hand or through the commands that change it (<code>/provider</code>, <code>/model</code>, <code>/persona</code>, <code>/temp</code>). nool rewrites the file on every change and keeps it valid JSON.</p>
+
+<h2>keys.json</h2>
+<pre><code>{
+ "prv_29909e6f42ef4862": { "key": "coa_...", "added": 1798812882 }
+}</code></pre>
+<p>Written with owner-only permissions on POSIX. Keyed by provider id, never by base URL, because two of your providers share a URL.</p>
+
+<h2>providers.json (optional)</h2>
+<p>An array of provider entries merged into the shipped list by <code>id</code>. Same shape as <code>data/providers.json</code>; see <a href="providers.html">Providers</a> for a full example and the <code>endpoint</code> override.</p>
+
+<h2>Environment variables</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Variable</th><th>Effect</th></tr></thead>
+<tbody>
+<tr><td><code>NOOL_API_KEY</code></td><td>used when the selected provider has no stored key</td></tr>
+<tr><td><code>NOOL_KEY_&lt;PROVIDER_ID&gt;</code></td><td>a key for one provider, upper-cased with non-alphanumerics as <code>_</code></td></tr>
+<tr><td><code>NOOL_REQUEST_DELAY</code></td><td>seconds between requests; same as <code>request_delay</code></td></tr>
+<tr><td><code>NO_COLOR</code></td><td>disable colour, same as <code>--no-color</code></td></tr>
+</tbody></table></div>
+
+<h2>Project instructions</h2>
+<p>If a session directory contains one of these, its text is appended to the system prompt (first 8000 characters each):</p>
+<ul>
+  <li><code>NOOL.md</code></li>
+  <li><code>AGENTS.md</code></li>
+  <li><code>CLAUDE.md</code></li>
+  <li><code>.nool/NOOL.md</code></li>
+</ul>
+<p><code>/init</code> asks the agent to read the project and write a <code>NOOL.md</code> for you: what it is, how to build, test and run it, and the conventions to follow.</p>
+
+<h2>Backup and reset</h2>
+<pre><code>cp -r ~/.nool ~/nool-backup      # everything
+rm ~/.nool/config.json           # forget selections, keep keys and sessions</code></pre>
+
+<nav class="pager"><a class="pg-prev" href="commands.html"><span>Previous</span><b>Commands</b></a><a class="pg-next" href="reference.html"><span>Next</span><b>Reference</b></a></nav>
+</article>
+</div></main>
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <div class="foot-brand">
+      <svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><rect x="1.4" y="1.4" width="29.2" height="29.2" rx="8" stroke="currentColor" stroke-width="1.5" fill="none" opacity=".4"/><path d="M10 11l5 4.6-5 4.6" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 20.4h5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <span>nool <span class="ver">0.1.0</span></span>
+    </div>
+    <p data-i18n="foot.note">One file, your providers, your personas. Built for the terminal.</p>
+    <p class="foot-links"><a href="../docs/index.html">Docs</a> · <a href="../docs/reference.html">Reference</a> · <a href="../docs/troubleshooting.html">Troubleshooting</a></p>
+  </div>
+</footer>
+<script src="../data.js"></script>
+<script src="../runs.js"></script>
+<script src="../app.js"></script>
+</body>
+</html>
