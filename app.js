@@ -51,7 +51,7 @@
       "per.f.all": "All", "per.f.builtin": "Built-in", "per.f.mine": "Mine", "per.f.ar": "Arabic", "per.f.en": "English",
       "per.empty": "Nothing matches that search.", "per.show": "show prompt", "per.hide": "hide prompt",
       "prov.title": "Your providers, your keys",
-      "prov.sub": "Five providers and 54 models, read from <code>data/providers.json</code>. Keys live in <code>~/.nool/keys.json</code> and are keyed per provider id, so two accounts on the same base URL stay separate.",
+      "prov.sub": "{providers} providers and {models} models, read from <code>data/providers.json</code>. Keys live in <code>~/.nool/keys.json</code> and are keyed per provider id, so two accounts on the same base URL stay separate.",
       "prov.models": "models", "prov.default": "default", "prov.addkey": "add key:",
       "prov.note.t": "Two things that trip up other clients",
       "prov.note.b": "Jarvis and XingChi speak the Responses API, not Chat Completions; nool reads the protocol from the provider entry and switches wire format. CoArena and مجانا share a base URL with different keys, so the tool never keys anything by URL alone.",
@@ -122,7 +122,7 @@
       "per.f.all": "الكل", "per.f.builtin": "جاهزة", "per.f.mine": "بتوعي", "per.f.ar": "عربي", "per.f.en": "إنجليزي",
       "per.empty": "مفيش حاجة مطابقة للبحث.", "per.show": "شوف البرومبت", "per.hide": "اقفل البرومبت",
       "prov.title": "مزودوك، مفاتيحك",
-      "prov.sub": "خمسة مزودين و54 موديل، بتتقري من <code>data/providers.json</code>. المفاتيح في <code>~/.nool/keys.json</code> ومربوطة بمعرّف المزود، فحسابين على نفس العنوان بيفضلوا منفصلين.",
+      "prov.sub": "{providers} مزودين و{models} موديل، بتتقري من <code>data/providers.json</code>. المفاتيح في <code>~/.nool/keys.json</code> ومربوطة بمعرّف المزود، فحسابين على نفس العنوان بيفضلوا منفصلين.",
       "prov.models": "موديل", "prov.default": "الافتراضي", "prov.addkey": "ضيف المفتاح:",
       "prov.note.t": "حاجتين بيوقعوا أي عميل تاني",
       "prov.note.b": "Jarvis وXingChi بيتكلموا Responses API مش Chat Completions؛ nool بيقرأ البروتوكول من بيانات المزود وبيبدّل صيغة الاتصال. وCoArena و«مجانا» ليهم نفس العنوان بمفاتيح مختلفة، فالأداة عمرها ما بتربط المفتاح بالعنوان لوحده.",
@@ -159,7 +159,13 @@
     document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
     document.querySelectorAll("[data-i18n]").forEach(function (el) {
       var k = el.getAttribute("data-i18n");
-      if (dict[k] !== undefined) el.innerHTML = dict[k];
+      if (dict[k] === undefined) return;
+      var txt = dict[k];
+      var c = (window.NOOL_DATA && window.NOOL_DATA.counts) || {};
+      if (txt.indexOf("{providers}") !== -1 || txt.indexOf("{models}") !== -1) {
+        txt = txt.replace("{providers}", c.providers || "").replace("{models}", c.models || "");
+      }
+      el.innerHTML = txt;
     });
     document.querySelectorAll("[data-i18n-ph]").forEach(function (el) {
       var k = el.getAttribute("data-i18n-ph");
@@ -378,10 +384,16 @@
       var list = el("div", "model-list");
       p.models.forEach(function (m) {
         var chip = el("span", "model-chip" + (m.id === p.default_model ? " def" : ""), m.id);
-        chip.title = (m.name || m.id) + " · " + fmt(m.ctx) + " ctx · " + fmt(m.out) + " out";
+        chip.title = (m.name || m.id) + " · " + fmt(m.ctx) + " ctx · " + fmt(m.out) + " out"
+          + (m.note ? " · " + m.note : "") + (m.endpoint ? " · " + m.endpoint : "");
         list.appendChild(chip);
       });
       card.appendChild(list);
+      if (p.notes && p.notes.length) {
+        var notes = el("ul", "ref-notes");
+        p.notes.forEach(function (n) { notes.appendChild(el("li", null, n)); });
+        card.appendChild(notes);
+      }
       var key = el("div", "prov-key");
       key.innerHTML = I18N[lang]["prov.addkey"] + " <b>nool key set " + p.name + "</b>";
       card.appendChild(key);
